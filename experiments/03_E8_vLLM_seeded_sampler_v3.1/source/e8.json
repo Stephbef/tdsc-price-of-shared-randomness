@@ -1,0 +1,23 @@
+{
+ "V": 152064,
+ "m": 64,
+ "K": 5,
+ "rounds": 32768,
+ "log2_max": 15,
+ "n_contexts": 200,
+ "seed_base": 24264,
+ "eps": [
+  0.1,
+  0.05,
+  0.02
+ ],
+ "slope_from": 256,
+ "chunk": 1024,
+ "n_new": 64,
+ "roles": [
+  "target",
+  "olmo"
+ ],
+ "audit_rounds": 256,
+ "audit_contexts": 10
+}

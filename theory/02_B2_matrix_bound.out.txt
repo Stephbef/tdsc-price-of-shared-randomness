@@ -1,0 +1,33 @@
+== stable sampler: E exp(-s S) vs exp(-s^alpha) (M=10^6) ==
+alpha=0.8: s=0.5: MC=0.5630 exact=0.5631  s=1: MC=0.3678 exact=0.3679  s=2: MC=0.1753 exact=0.1753
+alpha=0.5: s=0.5: MC=0.4931 exact=0.4931  s=1: MC=0.3679 exact=0.3679  s=2: MC=0.2431 exact=0.2431
+alpha=0.2: s=0.5: MC=0.4188 exact=0.4187  s=1: MC=0.3681 exact=0.3679  s=2: MC=0.3174 exact=0.3170
+
+== SSG_alpha: marginal, K, C, self-agreement, Fisher (M=4*10^5 draws of r) ==
+Dir n=5                a=0.80  max|E P_r-P|/min p=0.047  |K-aS|/|aS|=0.000  |C-(1-a)S|/|S|=0.001  A(P,P) MC=0.4398 th=0.4397  alpha*I_S/I_P: k=0 0.998, k=n-1 1.005
+Dir n=5                a=0.50  max|E P_r-P|/min p=0.068  |K-aS|/|aS|=0.001  |C-(1-a)S|/|S|=0.001  A(P,P) MC=0.6496 th=0.6498  alpha*I_S/I_P: k=0 0.999, k=n-1 1.011
+Dir n=5                a=0.20  max|E P_r-P|/min p=0.033  |K-aS|/|aS|=0.003  |C-(1-a)S|/|S|=0.001  A(P,P) MC=0.8602 th=0.8599  alpha*I_S/I_P: k=0 0.999, k=n-1 1.009
+Dir n=5                a=0.05  max|E P_r-P|/min p=0.022  |K-aS|/|aS|=0.006  |C-(1-a)S|/|S|=0.001  A(P,P) MC=0.9649 th=0.9650  alpha*I_S/I_P: k=0 1.012, k=n-1 0.996
+Zipf n=50              a=0.80  max|E P_r-P|/min p=0.076  |K-aS|/|aS|=0.002  |C-(1-a)S|/|S|=0.002  A(P,P) MC=0.2811 th=0.2809  alpha*I_S/I_P: k=0 0.999, k=n-1 1.006
+Zipf n=50              a=0.50  max|E P_r-P|/min p=0.195  |K-aS|/|aS|=0.003  |C-(1-a)S|/|S|=0.003  A(P,P) MC=0.5506 th=0.5506  alpha*I_S/I_P: k=0 1.002, k=n-1 0.989
+Zipf n=50              a=0.20  max|E P_r-P|/min p=0.205  |K-aS|/|aS|=0.007  |C-(1-a)S|/|S|=0.005  A(P,P) MC=0.8202 th=0.8202  alpha*I_S/I_P: k=0 1.001, k=n-1 1.004
+Zipf n=50              a=0.05  max|E P_r-P|/min p=0.137  |K-aS|/|aS|=0.015  |C-(1-a)S|/|S|=0.005  A(P,P) MC=0.9549 th=0.9551  alpha*I_S/I_P: k=0 1.004, k=n-1 1.002
+peaked n=100 (p1=0.9)  a=0.80  max|E P_r-P|/min p=2.594  |K-aS|/|aS|=0.004  |C-(1-a)S|/|S|=0.003  A(P,P) MC=0.8492 th=0.8487  alpha*I_S/I_P: k=0 0.997, k=n-1 0.997
+peaked n=100 (p1=0.9)  a=0.50  max|E P_r-P|/min p=1.965  |K-aS|/|aS|=0.004  |C-(1-a)S|/|S|=0.005  A(P,P) MC=0.9055 th=0.9054  alpha*I_S/I_P: k=0 0.999, k=n-1 1.011
+peaked n=100 (p1=0.9)  a=0.20  max|E P_r-P|/min p=4.657  |K-aS|/|aS|=0.010  |C-(1-a)S|/|S|=0.007  A(P,P) MC=0.9624 th=0.9622  alpha*I_S/I_P: k=0 0.993, k=n-1 1.044
+peaked n=100 (p1=0.9)  a=0.05  max|E P_r-P|/min p=2.612  |K-aS|/|aS|=0.018  |C-(1-a)S|/|S|=0.007  A(P,P) MC=0.9906 th=0.9905  alpha*I_S/I_P: k=0 0.994, k=n-1 0.880
+
+== Theorem B2 check on exact finite-R strategies (finite differences, h=1e-5) ==
+PLN (scale 1.0)  [equality expected] |E P_r-P|=5.6e-17  min eig(F-B)=-7.785e-12  max eig(F-B)=8.790e-12  gamma=0.0653  worst inflation=1.1277  1/(1-gamma)=1.0699
+E4 shift (kappa=0.4)               |E P_r-P|=1.1e-16  min eig(F-B)=+4.431e-07  max eig(F-B)=3.188e-05  gamma=0.0000  worst inflation=1.0038  1/(1-gamma)=1.0000
+mixture 0.4*private + 0.6*PLN      |E P_r-P|=2.8e-17  min eig(F-B)=+1.525e-07  max eig(F-B)=5.025e-04  gamma=0.0235  worst inflation=1.0443  1/(1-gamma)=1.0241
+PLN (scale 1.5)  [equality expected] |E P_r-P|=5.6e-17  min eig(F-B)=-1.246e-11  max eig(F-B)=9.612e-12  gamma=0.1838  worst inflation=1.5535  1/(1-gamma)=1.2251
+E4 shift (kappa=0.4)               |E P_r-P|=1.4e-17  min eig(F-B)=+7.542e-05  max eig(F-B)=2.544e-03  gamma=0.0005  worst inflation=1.0271  1/(1-gamma)=1.0005
+mixture 0.4*private + 0.6*PLN      |E P_r-P|=2.8e-17  min eig(F-B)=+8.697e-05  max eig(F-B)=1.519e-02  gamma=0.0662  worst inflation=1.2043  1/(1-gamma)=1.0708
+PLN (scale 2.0)  [equality expected] |E P_r-P|=5.6e-17  min eig(F-B)=-2.649e-12  max eig(F-B)=1.699e-11  gamma=0.2524  worst inflation=2.3286  1/(1-gamma)=1.3377
+E4 shift (kappa=0.4)               |E P_r-P|=5.6e-17  min eig(F-B)=+1.897e-05  max eig(F-B)=5.578e-04  gamma=0.0001  worst inflation=1.0173  1/(1-gamma)=1.0001
+mixture 0.4*private + 0.6*PLN      |E P_r-P|=5.6e-17  min eig(F-B)=+1.004e-05  max eig(F-B)=3.263e-02  gamma=0.0909  worst inflation=1.3759  1/(1-gamma)=1.1000
+
+[stderr]
+/sessions/mcp-80e35c4db8b8027826464e02/.claude-science/hosted/state/cc/dbdbf926989997ac/compute/workdirs/wd_2pxayxkcyn05tgm8x27ysxthzq/code/02_B2_matrix_bound.py:52: RuntimeWarning: invalid value encountered in power
+  Sih = np.real(pinv_tangent(Sg, n)); w, V = np.linalg.eigh(Sg); w = np.where(w > 1e-12, w**-0.5, 0); Sm = V@np.diag(w)@V.T

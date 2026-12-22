@@ -1,0 +1,21 @@
+{
+ "splits": {
+  "prompts": "confirm",
+  "attacker": "attacker_confirm",
+  "human": "human_confirm"
+ },
+ "E1": {
+  "n_prompts": 1000
+ },
+ "E2": {
+  "n_prompts": 1000
+ },
+ "E3": {
+  "n_contexts": 600
+ },
+ "E4": {
+  "n_genuine": 500,
+  "n_attacker": 500,
+  "n_human": 1000
+ }
+}

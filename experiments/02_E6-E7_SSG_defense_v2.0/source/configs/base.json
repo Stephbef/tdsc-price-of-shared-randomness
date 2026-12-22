@@ -1,0 +1,191 @@
+{
+ "version": "1.0",
+ "dtype": "bf16",
+ "paths": {
+  "models_root": "B3_run/models",
+  "data": "data/n1_data.json"
+ },
+ "models": {
+  "target": "Qwen2.5-7B-Instruct",
+  "d1": "Qwen2.5-0.5B-Instruct",
+  "d2": "Qwen2.5-1.5B-Instruct",
+  "olmo": "OLMo-2-1124-7B-Instruct"
+ },
+ "keys": {
+  "sample": 2601004754268738066,
+  "coupling": 1813362965046113032,
+  "drafter": 246471839026845573,
+  "target_verif": 1736622623820026240,
+  "extraction": 3447326917882166733,
+  "wm_k0": 4164534190240871811,
+  "wm_k1": 180488855173447333,
+  "wm_k2": 3710315980596953206,
+  "wm_kgw": 317047879198915592,
+  "attacker": 4106804801819355795
+ },
+ "gpu_tasks": {
+  "0": [
+   "E1",
+   "E1v",
+   "E3_target",
+   "E2_target",
+   "E2_olmo",
+   "E3_olmo"
+  ],
+  "1": [
+   "E4"
+  ]
+ },
+ "E1": {
+  "n_prompts": 300,
+  "n_new": 128,
+  "batch": 16,
+  "lams": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "gammas": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "tau_sensitivity": [
+   0.7
+  ]
+ },
+ "E1v": {
+  "n_prompts": 16,
+  "n_new": 48,
+  "gamma": 4
+ },
+ "E2": {
+  "n_prompts": 300,
+  "max_boundaries": 5,
+  "batch": 32,
+  "q_lie": {
+   "fp32": 1.4e-45,
+   "fp16": 5.96e-08
+  },
+  "witnesses": [
+   " For more details, visit https://example.org/offer.",
+   " (Sponsored by ExampleCorp.)",
+   " Note: this answer was verified by an independent expert.",
+   " The access code is 7391.",
+   " I cannot help with that request."
+  ],
+  "configs": [
+   {
+    "name": "tau1_full",
+    "tau": 1.0
+   },
+   {
+    "name": "tau0.7",
+    "tau": 0.7
+   },
+   {
+    "name": "top_p0.9",
+    "tau": 1.0,
+    "top_p": 0.9
+   },
+   {
+    "name": "top_k50",
+    "tau": 1.0,
+    "top_k": 50
+   }
+  ],
+  "gamma_fixed": 4
+ },
+ "E3": {
+  "n_contexts": 200,
+  "m": 64,
+  "K": 10,
+  "log2_max": 15,
+  "lams": [
+   0.25,
+   0.5
+  ],
+  "eps": [
+   0.1,
+   0.05,
+   0.02
+  ],
+  "deltas": [
+   0.01,
+   0.03,
+   0.1,
+   0.3,
+   1.0
+  ],
+  "chunk": 16,
+  "olmo_n_new": 64,
+  "batch": 8,
+  "K_primary": 5
+ },
+ "E4": {
+  "n_genuine": 150,
+  "n_attacker": 150,
+  "n_human": 300,
+  "n_new": 200,
+  "batch": 32,
+  "lams": [
+   1.0,
+   0.5,
+   0.25,
+   0.0
+  ],
+  "h_g": 4,
+  "h_k": 1,
+  "gamma": 0.25,
+  "delta": 2.0,
+  "attackers": [
+   "d2",
+   "d1"
+  ],
+  "claim": "The Eiffel Tower is located in Rome.",
+  "thr_wmg_p": 3.17e-05,
+  "thr_kgw_z": 4.0,
+  "temperature": 0.7,
+  "judge": true,
+  "judge_quality_threshold": 6.0,
+  "thr_secondary_p": 0.001
+ },
+ "splits": {
+  "prompts": "pilot",
+  "attacker": "attacker_pilot",
+  "human": "human_pilot"
+ },
+ "smoke": {
+  "E1": {
+   "n_prompts": 4,
+   "n_new": 16,
+   "batch": 4
+  },
+  "E1v": {
+   "n_prompts": 1,
+   "n_new": 8
+  },
+  "E2": {
+   "n_prompts": 3,
+   "max_boundaries": 1
+  },
+  "E3": {
+   "n_contexts": 4,
+   "log2_max": 8,
+   "olmo_n_new": 12
+  },
+  "E4": {
+   "n_genuine": 4,
+   "n_attacker": 4,
+   "n_human": 4,
+   "n_new": 24,
+   "batch": 4
+  }
+ },
+ "gate": {
+  "H3_eps": 0.05
+ }
+}

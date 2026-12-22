@@ -1,0 +1,2 @@
+# Keep every file byte-for-byte (frozen runners are checked by SHA-256)
+* -text

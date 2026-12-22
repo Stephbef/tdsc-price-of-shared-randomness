@@ -1,0 +1,35 @@
+{
+ "paths": {
+  "models_root": "B3_run/models"
+ },
+ "dtype": "fp32",
+ "E1": {
+  "n_prompts": 6,
+  "n_new": 12,
+  "batch": 3
+ },
+ "E1v": {
+  "n_prompts": 2,
+  "n_new": 8,
+  "gamma": 3
+ },
+ "E2": {
+  "n_prompts": 4,
+  "max_boundaries": 2,
+  "batch": 4
+ },
+ "E3": {
+  "n_contexts": 6,
+  "log2_max": 9,
+  "olmo_n_new": 10,
+  "batch": 3,
+  "chunk": 3
+ },
+ "E4": {
+  "n_genuine": 4,
+  "n_attacker": 4,
+  "n_human": 4,
+  "n_new": 20,
+  "batch": 2
+ }
+}

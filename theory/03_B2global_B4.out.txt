@@ -1,0 +1,44 @@
+== (a) Theorem B2' : min over pairs of L / bound (must be >= 1) ==
+private            min L/bound =    1.941   (attained on: peaked n=100 k=0 d=0.1)
+Gumbel             min L/bound =    2.972   (attained on: peaked n=100 k=99 d=0.1)
+TS lambda=0.2      min L/bound =    3.139   (attained on: random Dir5 #0)
+TS lambda=0.8      min L/bound =    3.754   (attained on: random Dir5 #0)
+SSG alpha=0.5      min L/bound =    1.942   (attained on: peaked n=100 k=0 d=0.1)
+SSG alpha=0.1      min L/bound =    1.928   (attained on: peaked n=100 k=0 d=0.01)
+E4 shift           min L/bound =    1.941   (attained on: peaked n=100 k=0 d=0.1)
+
+== (b) agreement on drafter pairs: SSG_alpha vs TS_(1-alpha) (equal self-agreement) ==
+P          sigma  alpha   TV      A_Gumbel  A_SSG    A_TS     A_G-a(1-|Q|^2)  gain_SSG/gain_TS
+Zipf50      0.1   0.50  0.0492  0.9349    0.5452   0.5155   0.4810          1.071
+Zipf50      0.1   0.20  0.0492  0.9349    0.8095   0.7672   0.7534          1.063
+Zipf50      0.1   0.05  0.0492  0.9349    0.9213   0.8930   0.8895          1.036
+Zipf50      0.3   0.50  0.1101  0.8708    0.5441   0.4914   0.4341          1.139
+Zipf50      0.3   0.20  0.1101  0.8708    0.7827   0.7190   0.6961          1.105
+Zipf50      0.3   0.05  0.1101  0.8708    0.8616   0.8329   0.8271          1.040
+Zipf50      1.0   0.50  0.5087  0.4431    0.3477   0.2538   0.0348          1.496
+Zipf50      1.0   0.20  0.5087  0.4431    0.4297   0.3674   0.2798          1.206
+Zipf50      1.0   0.05  0.5087  0.4431    0.4430   0.4242   0.4023          1.052
+peaked100   0.1   0.50  0.0144  0.9845    0.8986   0.8918   0.8783          1.073
+peaked100   0.1   0.20  0.0144  0.9845    0.9575   0.9474   0.9420          1.068
+peaked100   0.1   0.05  0.0144  0.9845    0.9818   0.9752   0.9738          1.037
+peaked100   0.3   0.50  0.0207  0.9751    0.9099   0.9001   0.8949          1.131
+peaked100   0.3   0.20  0.0207  0.9751    0.9583   0.9451   0.9430          1.110
+peaked100   0.3   0.05  0.0207  0.9751    0.9744   0.9676   0.9671          1.048
+peaked100   1.0   0.50  0.0271  0.9558    0.9002   0.8870   0.8687          1.192
+peaked100   1.0   0.20  0.0271  0.9558    0.9406   0.9283   0.9210          1.112
+peaked100   1.0   0.05  0.0271  0.9558    0.9548   0.9490   0.9471          1.045
+A_SSG >= A_TS on 54/54 (pair, alpha) cases; gain ratio SSG/TS: min 1.025, median 1.071, max 1.661
+
+== (c) finite-delta leakage, single-logit perturbations: SSG_alpha vs TS_(1-alpha) ==
+Zipf50    alpha=0.50 k=  0  d=0.003: L_SSG=4.35e-07 L_TS=2.90e-04 ratio=  666.0 | d=0.03: L_SSG=4.38e-05 L_TS=2.93e-03 ratio=   66.8 | d=0.3: L_SSG=4.63e-03 L_TS=3.21e-02 ratio=    6.9
+Zipf50    alpha=0.50 k= 49  d=0.003: L_SSG=8.25e-09 L_TS=5.29e-06 ratio=  641.5 | d=0.03: L_SSG=8.35e-07 L_TS=5.38e-05 ratio=   64.4 | d=0.3: L_SSG=9.51e-05 L_TS=6.38e-04 ratio=    6.7
+Zipf50    alpha=0.20 k=  0  d=0.003: L_SSG=1.08e-06 L_TS=4.63e-04 ratio=  428.1 | d=0.03: L_SSG=1.09e-04 L_TS=4.67e-03 ratio=   42.9 | d=0.3: L_SSG=1.13e-02 L_TS=5.00e-02 ratio=    4.4
+Zipf50    alpha=0.20 k= 49  d=0.003: L_SSG=1.90e-08 L_TS=8.46e-06 ratio=  444.6 | d=0.03: L_SSG=1.93e-06 L_TS=8.58e-05 ratio=   44.5 | d=0.3: L_SSG=2.18e-04 L_TS=9.93e-04 ratio=    4.6
+Zipf50    alpha=0.05 k=  0  d=0.003: L_SSG=4.37e-06 L_TS=5.50e-04 ratio=  125.8 | d=0.03: L_SSG=4.38e-04 L_TS=5.54e-03 ratio=   12.6 | d=0.3: L_SSG=3.52e-02 L_TS=5.89e-02 ratio=    1.7
+Zipf50    alpha=0.05 k= 49  d=0.003: L_SSG=7.99e-08 L_TS=1.00e-05 ratio=  125.8 | d=0.03: L_SSG=8.08e-06 L_TS=1.02e-04 ratio=   12.6 | d=0.3: L_SSG=6.72e-04 L_TS=1.17e-03 ratio=    1.7
+peaked100 alpha=0.50 k=  0  d=0.003: L_SSG=2.02e-07 L_TS=1.35e-04 ratio=  668.0 | d=0.03: L_SSG=2.00e-05 L_TS=1.34e-03 ratio=   67.0 | d=0.3: L_SSG=1.79e-03 L_TS=1.24e-02 ratio=    7.0
+peaked100 alpha=0.50 k= 99  d=0.003: L_SSG=3.59e-10 L_TS=2.24e-07 ratio=  624.9 | d=0.03: L_SSG=3.64e-08 L_TS=2.28e-06 ratio=   62.7 | d=0.3: L_SSG=4.19e-06 L_TS=2.71e-05 ratio=    6.5
+peaked100 alpha=0.20 k=  0  d=0.003: L_SSG=5.09e-07 L_TS=2.16e-04 ratio=  423.5 | d=0.03: L_SSG=5.04e-05 L_TS=2.14e-03 ratio=   42.4 | d=0.3: L_SSG=4.42e-03 L_TS=1.93e-02 ratio=    4.4
+peaked100 alpha=0.20 k= 99  d=0.003: L_SSG=7.46e-10 L_TS=3.59e-07 ratio=  481.1 | d=0.03: L_SSG=7.45e-08 L_TS=3.64e-06 ratio=   48.9 | d=0.3: L_SSG=7.33e-06 L_TS=4.22e-05 ratio=    5.8
+peaked100 alpha=0.05 k=  0  d=0.003: L_SSG=1.96e-06 L_TS=2.56e-04 ratio=  130.6 | d=0.03: L_SSG=1.94e-04 L_TS=2.53e-03 ratio=   13.1 | d=0.3: L_SSG=1.34e-02 L_TS=2.28e-02 ratio=    1.7
+peaked100 alpha=0.05 k= 99  d=0.003: L_SSG=2.47e-09 L_TS=4.26e-07 ratio=  172.8 | d=0.03: L_SSG=2.47e-07 L_TS=4.32e-06 ratio=   17.5 | d=0.3: L_SSG=2.23e-05 L_TS=4.97e-05 ratio=    2.2

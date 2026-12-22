@@ -1,0 +1,7 @@
+{
+ "splits": {
+  "prompts": "pilot",
+  "attacker": "attacker_pilot",
+  "human": "human_pilot"
+ }
+}

@@ -1,0 +1,2 @@
+L_TS/L_SSG at smallest and largest delta: 1279.8 1.61
+L_SSG/L_private at smallest delta (theory 1/alpha = 5): 5.001

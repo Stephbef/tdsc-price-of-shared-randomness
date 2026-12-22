@@ -1,0 +1,39 @@
+== (I1),(I2),(I3),(I5) on random finite CSS (|R|=7, n=5) ==
+{'I1': 1.474514954580286e-16, 'I2': 4.718447854656915e-16, 'I3': 5.551115123125783e-16, 'I5viol': 0}
+
+== (I4) Fisher decomposition on the E4 shift strategy (finite differences) ==
+I_S=0.1495298265  I_P+excess=0.1495298265  I_P=0.1314427013
+
+== (E0) private: H2/(p_k(1-p_k)d^2/8), d=1e-3 ==
+k=  0  ratio=1.000287
+k= 10  ratio=1.000485
+k=199  ratio=1.000501
+
+== (E1) Gumbel single-logit: 1-A = TV = closed form (delta>0) ==
+Dir n=5    k=  0 d=0.50  1-A=1.00117890e-01  TV=1.00117890e-01  closed=1.00117890e-01
+Dir n=5    k=  0 d=0.01  1-A=1.77894895e-03  TV=1.77894895e-03  closed=1.77894895e-03
+Dir n=5    k=  2 d=0.50  1-A=4.53074204e-02  TV=4.53074204e-02  closed=4.53074204e-02
+Dir n=5    k=  2 d=0.01  1-A=7.37673926e-04  TV=7.37673926e-04  closed=7.37673926e-04
+Zipf n=200 k=  0 d=0.50  1-A=9.54937794e-02  TV=9.54937794e-02  closed=9.54937794e-02
+Zipf n=200 k=  0 d=0.01  1-A=1.68006857e-03  TV=1.68006857e-03  closed=1.68006857e-03
+Zipf n=200 k=100 d=0.50  1-A=8.59724225e-04  TV=8.59724225e-04  closed=8.59724225e-04
+Zipf n=200 k=100 d=0.01  1-A=1.33303804e-05  TV=1.33303804e-05  closed=1.33303804e-05
+Monte Carlo self-disagreement 0.0046 vs 1-A 0.0047 (N=400000)
+
+== Coupling inequality: Gumbel L >= TV on 2000 random pairs ==
+min L/TV=1.000000  max L/TV=1.590952
+
+== (E3) time-sharing lambda=0.3: gain and leakage are the convex combinations ==
+G_TS=2.085636e-01  L_TS=3.149687e-03
+
+== (E4) shift strategy: gain formula, and leakage relative to private ==
+Dir n=5: gain exact=1.3179e-03  formula=1.3179e-03
+   k=  0 d=1e-02  L_shift/L_private=1.0007
+   k=  0 d=1e-03  L_shift/L_private=1.0007
+   k=  1 d=1e-02  L_shift/L_private=1.0191
+   k=  1 d=1e-03  L_shift/L_private=1.0190
+Zipf n=200: gain exact=9.7006e-08  formula=9.7006e-08
+   k=  0 d=1e-02  L_shift/L_private=1.0000
+   k=  0 d=1e-03  L_shift/L_private=1.0000
+   k=199 d=1e-02  L_shift/L_private=8.9817
+   k=199 d=1e-03  L_shift/L_private=27.0384

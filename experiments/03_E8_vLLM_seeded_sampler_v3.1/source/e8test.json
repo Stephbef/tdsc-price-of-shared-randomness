@@ -1,0 +1,20 @@
+{
+ "V": 4000,
+ "m": 64,
+ "K": 5,
+ "rounds": 2048,
+ "log2_max": 11,
+ "n_contexts": 4,
+ "seed_base": 24264,
+ "eps": [
+  0.1,
+  0.05
+ ],
+ "slope_from": 64,
+ "chunk": 1024,
+ "roles": [
+  "target"
+ ],
+ "audit_rounds": 128,
+ "audit_contexts": 4
+}

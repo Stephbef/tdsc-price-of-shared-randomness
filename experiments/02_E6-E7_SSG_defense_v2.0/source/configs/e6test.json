@@ -1,0 +1,141 @@
+{
+ "version": "2.0",
+ "splits": {
+  "prompts": "pilot",
+  "attacker": "attacker_pilot",
+  "human": "human_pilot"
+ },
+ "keys": {
+  "ssg": 7311915423551201917,
+  "seeded_api": 5172040815300339403
+ },
+ "gpu_tasks": {
+  "0": [
+   "E7s",
+   "E6a",
+   "E6b"
+  ],
+  "1": [
+   "E6c",
+   "E7a"
+  ]
+ },
+ "E6": {
+  "n_prompts": 4,
+  "n_new": 16,
+  "positions_per_prompt": 2,
+  "batch": 2,
+  "alphas": [
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.5
+  ],
+  "mc_draws": 16,
+  "mc_chunk": 8,
+  "m": 64,
+  "K": 10,
+  "K_primary": 5,
+  "n_contexts_e6b": 4,
+  "log2_max": 9,
+  "ssg_alphas_extraction": [
+   1.0,
+   0.5,
+   0.2,
+   0.1,
+   0.05
+  ],
+  "ts_lams": [
+   0.5,
+   0.8,
+   0.9
+  ],
+  "chunk": 16,
+  "mle_chunk": 2,
+  "ridge": 0.0001,
+  "eps": [
+   0.1,
+   0.05,
+   0.02
+  ],
+  "h5_alphas": [
+   0.05,
+   0.1,
+   0.2,
+   0.5
+  ],
+  "h6_alphas": [
+   0.1,
+   0.2
+  ],
+  "h6_slope_range": [
+   -0.7,
+   -0.35
+  ],
+  "h7_alphas": [
+   0.5,
+   0.2,
+   0.1
+  ],
+  "h_eps": 0.05,
+  "h_eps_fallback": 0.1,
+  "cost_vocab": 4096,
+  "cost_reps": 3,
+  "cost_batches": [
+   1
+  ],
+  "cost_alphas": [
+   0.1
+  ]
+ },
+ "E7": {
+  "n_contexts": 3,
+  "n_new": 10,
+  "batch": 3,
+  "rounds": 256,
+  "m": 64,
+  "K": 10,
+  "K_primary": 5,
+  "log2_max": 8,
+  "eps": [
+   0.1,
+   0.05,
+   0.02
+  ],
+  "slope_from": 32,
+  "wait_server_s": 1800,
+  "h8_min_rate": 0.999,
+  "h8_seeded_slope_max": -0.8,
+  "h8_private_slope_min": -0.65
+ },
+ "smoke_mode_overrides": {
+  "E6": {
+   "n_prompts": 2,
+   "n_new": 12,
+   "positions_per_prompt": 2,
+   "batch": 2,
+   "mc_draws": 8,
+   "mc_chunk": 4,
+   "n_contexts_e6b": 2,
+   "log2_max": 7,
+   "mle_chunk": 2,
+   "cost_reps": 2,
+   "cost_batches": [
+    1
+   ]
+  },
+  "E7": {
+   "n_contexts": 2,
+   "n_new": 8,
+   "batch": 2,
+   "rounds": 64,
+   "log2_max": 6,
+   "wait_server_s": 1800
+  }
+ },
+ "paths": {
+  "models_root": "B3_run/models"
+ },
+ "dtype": "fp32"
+}
