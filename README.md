@@ -72,9 +72,9 @@ taken from the result archives in `results/`.
 
 ## Responsible disclosure
 
-The E8 finding concerns software in wide use. It was reported to the vLLM maintainers through their
-security process, together with the remedy described in the paper (noise derived from a server-keyed
-pseudorandom function), before this repository was made public. No production service was queried.
+The E8 finding concerns software in wide use. It was reported to the vLLM maintainers on 22 December 2026
+through their private security-advisory process, together with the remedy described in the paper
+(noise derived from a server-keyed pseudorandom function), before this repository was made public. No production service was queried.
 
 ## License
 
