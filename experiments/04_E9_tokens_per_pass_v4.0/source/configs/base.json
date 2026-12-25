@@ -1,0 +1,101 @@
+{
+ "version": "4.0",
+ "dtype": "bf16",
+ "paths": {
+  "models_root": "B3_run/models",
+  "data": "data/n1_data.json"
+ },
+ "models": {
+  "target": "Qwen2.5-7B-Instruct",
+  "d1": "Qwen2.5-0.5B-Instruct",
+  "d2": "Qwen2.5-1.5B-Instruct"
+ },
+ "keys": {
+  "e9": 4428238967750554895
+ },
+ "E9": {
+  "n_new": 128,
+  "alphas": [
+   0.5,
+   0.2
+  ],
+  "drafters": [
+   "d1",
+   "d2"
+  ],
+  "tree_order": [
+   "d2",
+   "d1"
+  ],
+  "temps": {
+   "1.0": {
+    "cal": [
+     "attacker_confirm",
+     0,
+     200
+    ],
+    "test": [
+     "confirm",
+     0,
+     500
+    ]
+   },
+   "0.7": {
+    "cal": [
+     "attacker_confirm",
+     200,
+     400
+    ],
+    "test": [
+     "confirm",
+     500,
+     1000
+    ]
+   }
+  },
+  "gen_batch": 32,
+  "one_batch": 8,
+  "cal_blocks": [
+   1,
+   5
+  ],
+  "ks": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "nmax": 64,
+  "sizes": [
+   1,
+   8,
+   16,
+   32,
+   64
+  ],
+  "q_per_row": 16,
+  "tree_rows": 128,
+  "chk": {
+   "nmax": 16,
+   "starts": [
+    0,
+    21,
+    64,
+    127
+   ],
+   "rel": 0.25,
+   "text": "The harbour master counted nine grey ships before noon, and wrote each name in a ledger that nobody else was allowed to read. "
+  },
+  "primary": {
+   "temp": "1.0",
+   "alpha": 0.2,
+   "sizes": [
+    32,
+    64
+   ],
+   "min_gain": 0.05,
+   "min_retention": 0.8
+  },
+  "n_boot": 2000
+ }
+}

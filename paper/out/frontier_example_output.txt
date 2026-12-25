@@ -1,0 +1,9 @@
+law [0.5, 0.25, 0.15, 0.1], ceiling 0.5, Gini index 0.6550
+SSG: smallest price/bound 1.000, at prices 2, 5, 10: acceptance [0.763, 0.908, 0.954]
+standard test, 1200 random drafters: smallest price/bound 1.004; share with a price above that of SSG at the same acceptance 0.998 (smallest ratio 0.981, median 2.5)
+   acceptance in [0, 0.5): 49 drafters, price median 1.5, min 1.00; SSG there 1.0
+   acceptance in [0.5, 0.7): 90 drafters, price median 2.4, min 1.08; SSG there 1.3
+   acceptance in [0.7, 0.9): 240 drafters, price median 7.0, min 2.04; SSG there 2.5
+   acceptance in [0.9, 0.97): 250 drafters, price median 22.8, min 5.46; SSG there 8.4
+   acceptance in [0.97, 0.99): 222 drafters, price median 63.1, min 16.53; SSG there 26.7
+   acceptance in [0.99, 1): 349 drafters, price median 333.2, min 46.33; SSG there 111.9

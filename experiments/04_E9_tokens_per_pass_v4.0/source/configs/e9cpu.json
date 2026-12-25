@@ -1,0 +1,98 @@
+{
+ "dtype": "fp32",
+ "E9": {
+  "n_new": 32,
+  "nmax": 8,
+  "sizes": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "q_per_row": 16,
+  "tree_rows": 8,
+  "gen_batch": 4,
+  "one_batch": 4,
+  "cal_blocks": [
+   0,
+   1
+  ],
+  "ks": [
+   1,
+   2,
+   4
+  ],
+  "temps": {
+   "1.0": {
+    "cal": [
+     "attacker_pilot",
+     0,
+     12
+    ],
+    "test": [
+     "pilot",
+     0,
+     14
+    ]
+   },
+   "0.7": {
+    "cal": [
+     "attacker_pilot",
+     12,
+     24
+    ],
+    "test": [
+     "pilot",
+     14,
+     28
+    ]
+   }
+  },
+  "chk": {
+   "nmax": 8,
+   "starts": [
+    0,
+    9,
+    20,
+    31
+   ]
+  },
+  "primary": {
+   "sizes": [
+    4,
+    8
+   ]
+  },
+  "n_boot": 200
+ },
+ "smoke_overrides": {
+  "E9": {
+   "temps": {
+    "1.0": {
+     "cal": [
+      "attacker_pilot",
+      100,
+      104
+     ],
+     "test": [
+      "test",
+      0,
+      4
+     ]
+    },
+    "0.7": {
+     "cal": [
+      "attacker_pilot",
+      104,
+      108
+     ],
+     "test": [
+      "test",
+      4,
+      8
+     ]
+    }
+   }
+  }
+ }
+}

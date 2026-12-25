@@ -1,0 +1,33 @@
+{
+ "smoke_overrides": {
+  "E9": {
+   "temps": {
+    "1.0": {
+     "cal": [
+      "attacker_pilot",
+      0,
+      32
+     ],
+     "test": [
+      "pilot",
+      0,
+      32
+     ]
+    },
+    "0.7": {
+     "cal": [
+      "attacker_pilot",
+      32,
+      64
+     ],
+     "test": [
+      "pilot",
+      32,
+      64
+     ]
+    }
+   },
+   "n_boot": 200
+  }
+ }
+}

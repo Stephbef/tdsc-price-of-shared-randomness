@@ -1,91 +1,114 @@
-# The Price of Shared Randomness: Logit Leakage and an Optimal Defense in LLM Speculative Decoding
+# Speculative Decoding with Untrusted Drafters: The Exact Price of Sharing Sampling Randomness
 
-Code, pre-registrations, seeds and raw results for the paper
+Code, registrations and raw results for the article
 
 > Befoum Stephane Richard, Qi Xia, Jintao Luo, Jianbin Gao, Hu Xia, Kombou Victor, Tsabeng Nguimgo Inesse Gavilla.
-> *The Price of Shared Randomness: Logit Leakage and an Optimal Defense in LLM Speculative Decoding.* Manuscript, 2026.
+> *Speculative Decoding with Untrusted Drafters: The Exact Price of Sharing Sampling Randomness.* Manuscript, 2026.
 
-Distributed Intelligence Laboratory, School of Computer Science and Technology,
-University of Electronic Science and Technology of China (UESTC).
+School of Computer Science and Engineering (School of Cyber Security),
+University of Electronic Science and Technology of China (UESTC), Chengdu, China.
+
+## In short
+
+A provider runs a large target model; a drafter that it does not control proposes tokens. Sharing the provider's sampling
+noise with the drafter raises acceptance, but it also reveals the target's distribution. The article measures this leak by
+the *price* of a token, the number of ordinary samples that it is worth to the drafter.
+
+- In every protocol that keeps the target's distribution, accepting drafts above the target's largest token probability
+  reveals more than the text (Theorem 2).
+- Stable-Split Gumbel (SSG) publishes one part of the Gumbel noise and keeps the other. It is exact for every drafter, its
+  price is exactly 1/α for every pair of models, and no exact protocol that makes the next token as predictable has a
+  smaller price (Theorem 4, Corollary 2).
+- On Qwen2.5-7B and OLMo-2-7B at temperature 1.0, price 5 writes 11% to 20% more tokens per target pass than robust
+  verification without sharing, and keeps 95% of the gain of full sharing. After 65,536 simulated draws the shared part
+  divides an observer's squared error by 5.1 and 6.2 at price 5, and by 566 and 1,975 under full sharing.
 
 ## What is in this repository
 
-| Folder | Content | Paper |
-|---|---|---|
-| `theory/` | Numerical checks of the theory (numpy only): identities, the matrix lower bound and its attainment by SSG, the non-asymptotic bound, SSG vs. time-sharing, extraction rates, protocol leakages. Each script has its recorded output `*.out.txt`. | Thms. 1–3, Prop. 1–2 |
-| `experiments/01_E0-E4_pilot_and_confirmatory_v1.3/` | Frozen runner and source of experiments E0–E4 (sanity checks, integrity, agreement, extraction, impersonation); pre-registration of H1–H4. | Sec. on integrity, extraction; Table of H1–H10 |
-| `experiments/02_E6-E7_SSG_defense_v2.0/` | Frozen runner and source of E6 (SSG defense on real models: acceptance, extraction rate, cost) and E7 (seeded-sampler emulation); pre-registration of H5–H8. | SSG evaluation, ablations over α |
-| `experiments/03_E8_vLLM_seeded_sampler_v3.1/` | Frozen runner and source of E8 (offline reconstruction of the hash-derived seeded Gumbel noise and its effect on logit extraction); pre-registration of H9–H10. | Deployed-system section |
-| `results/` | Raw result archives of the pilot, confirmatory, E6/E7 and E8 runs, with SHA-256 checksums. | All tables and figures |
-| `figures/` | Scripts that draw the paper's figures, and the data they read. | Figs. 1–4 |
+| Folder or file | Content |
+|---|---|
+| [`paper/`](paper/README.md) | One command from the raw archives to every measured number and both figures of the article |
+| [`REGISTERED_RESULTS.md`](REGISTERED_RESULTS.md) | Every registered hypothesis and quantity with its outcome, whether or not the article prints it, and the deviations from the registered procedures |
+| [`theory/`](theory/README.md) | Numerical checks of the theorems (NumPy only) |
+| `experiments/` | For each experiment: the registration file, the frozen runner that was executed, its SHA-256 and its source |
+| `results/` | Raw result archives with their SHA-256 |
+| [`analysis/`](analysis/README.md) | Analysis of the earlier experiments E0 to E8 |
+| `figures/` | Figures of the earlier experiments; they are not printed in the article |
+| [`ERRATA.md`](ERRATA.md) | Corrections, first of all of the first analysis of E8 |
 
-Every experiment was pre-registered before it was run: hypotheses, thresholds, seeds and analysis
-are fixed in the `PREREGISTRATION*.md` file of each experiment folder. Eight of the ten hypotheses
-hold; H4 and H10 (strict threshold, on Qwen) do not, and the paper reports them as such.
+## Rebuild the article's numbers and figures
+
+```bash
+pip install numpy torch matplotlib      # CPU versions are enough
+bash paper/run_all.sh                   # about three minutes on two cores; no GPU, model or network
+```
+
+## Experiments
+
+| Folder | Experiment | Hypotheses | In the article |
+|---|---|---|---|
+| `05_E13_second_run_v5.1` | E13: six prices, two temperatures, nucleus sampling, OLMo-2, 32-bit control, ideal drafter, extraction on two families, throughput model | H11r, H12 to H17, precision control | Section VI (second run) |
+| `04_E9_tokens_per_pass_v4.0` | E9: tokens per target pass on real drafters | H11 | Section VI (first run) |
+| `03_E8_vLLM_seeded_sampler_v3.1` | E8: reimplementation of the client-seeded sampler of vLLM | H9, H10 | Section VII |
+| `02_E6-E7_SSG_defense_v2.0` | E6: acceptance and extraction under SSG; E7: generator-based seeded sampler, emulated | H5 to H8 | not used, except as a comparison in `REGISTERED_RESULTS.md` |
+| `01_E0-E4_pilot_and_confirmatory_v1.3` | E0 to E5: sanity checks, acceptance, integrity, extraction, watermarks | H1 to H4 | the laws of E1 (Section VI-E) |
+
+Hypotheses, thresholds, seeds and analysis code were fixed in the `PREREGISTRATION*.md` file of each experiment and hashed
+before the run. The registration is internal: no third party time-stamped it. Of the nineteen registered criteria, sixteen
+are met; H4, H15 and the precision control are not. All outcomes, and every departure from a registered procedure, are in
+[`REGISTERED_RESULTS.md`](REGISTERED_RESULTS.md).
+
+## Scope
+
+- Speed is measured in tokens per target pass. Throughput is modeled from measured times; there is no end-to-end system.
+- Extraction is simulated on the real next-token laws, and the observer is told which tokens are the most likely ones.
+- The guarantees of SSG hold when the provider draws the public part. If the observer chooses it, only the weaker bound of
+  Proposition 1 remains.
+- E8 studies our own reimplementation of the sampler. No vLLM code was run and no server was queried.
 
 ## Frozen runners and checksums
 
-Each experiment folder contains the exact self-contained runner (`run_*.sh`) that was executed,
-with its SHA-256 in `run_*.sh.sha256`. The runner embeds its source and verifies it before starting.
-The `source/` folder holds the same code unpacked, for reading.
-
 ```bash
-(cd experiments/01_E0-E4_pilot_and_confirmatory_v1.3 && sha256sum -c run_tdsc_n1.sh.sha256)
-(cd experiments/02_E6-E7_SSG_defense_v2.0 && sha256sum -c run_tdsc_n1_e6.sh.sha256)
-(cd experiments/03_E8_vLLM_seeded_sampler_v3.1 && sha256sum -c run_tdsc_n1_e8.sh.sha256)
+for d in experiments/*/; do (cd "$d" && sha256sum -c run_*.sha256); done
 (cd results && sha256sum -c SHA256SUMS.txt)
 ```
 
-## Requirements
+Each runner is one self-contained shell file that embeds its source and verifies it before starting; `source/` holds the
+same code unpacked, for reading.
 
-- Linux, Python 3.10, PyTorch with CUDA; experiments were run offline on 2 × NVIDIA A800 (80 GB).
-- `transformers==4.57.6`, `tokenizers==0.22.2`, `huggingface_hub==0.36.2`, `safetensors==0.8.0`, `numpy`, `matplotlib`.
-- Models (Hugging Face, not redistributed here): `Qwen/Qwen2.5-7B-Instruct` (target),
-  `Qwen/Qwen2.5-0.5B-Instruct` and `Qwen/Qwen2.5-1.5B-Instruct` (drafters), `allenai/OLMo-2-1124-7B-Instruct`.
-  The runners expect them under `B3_run/models/<name>` relative to the working directory (see `configs/base.json`).
-- Prompts: `source/data/n1_data.json`, a fixed split of databricks-dolly-15k (CC BY-SA 3.0); its SHA-256 is recorded in the file.
+## Run the experiments again
 
-## Running
+Linux, Python 3.10, PyTorch with CUDA; the experiments ran offline on two NVIDIA A800 (80 GB) with
+`torch 2.7.1`, `transformers 4.57.6`, `tokenizers 0.22.2` and `numpy 2.2.6`. The models are not redistributed:
+`Qwen/Qwen2.5-7B-Instruct`, `Qwen/Qwen2.5-0.5B-Instruct`, `Qwen/Qwen2.5-1.5B-Instruct`,
+`allenai/OLMo-2-1124-7B-Instruct`, `allenai/OLMo-2-0425-1B-Instruct`. The runners expect them under
+`B3_run/models/<name>` relative to the working directory (see `configs/base.json`).
 
 ```bash
-# Theory checks (seconds to minutes, CPU)
-cd theory && python 01_identities.py      # likewise 02_…, 03_…, 05_…, 06_…
-
-# E0–E4 (pilot, then confirmatory)
-bash experiments/01_E0-E4_pilot_and_confirmatory_v1.3/run_tdsc_n1.sh pilot
-bash experiments/01_E0-E4_pilot_and_confirmatory_v1.3/run_tdsc_n1.sh confirm
-
-# E6–E7
-bash experiments/02_E6-E7_SSG_defense_v2.0/run_tdsc_n1_e6.sh e6
-
-# E8 (smoke test without models, then the real run)
-bash experiments/03_E8_vLLM_seeded_sampler_v3.1/run_tdsc_n1_e8.sh e8test
+bash experiments/04_E9_tokens_per_pass_v4.0/run_tdsc_n1_e9.sh e9          # 33 minutes on our server
+bash experiments/05_E13_second_run_v5.1/run_tdsc_n1_e13.sh e13
 bash experiments/03_E8_vLLM_seeded_sampler_v3.1/run_tdsc_n1_e8.sh e8
-
-# Figures
-cd figures && python mkfigs.py && python make_arch.py fig/fig_arch.pdf
+bash experiments/02_E6-E7_SSG_defense_v2.0/run_tdsc_n1_e6.sh e6
+bash experiments/01_E0-E4_pilot_and_confirmatory_v1.3/run_tdsc_n1.sh confirm
 ```
 
-The runners never delete anything: an existing output folder is renamed `_old_<date>`.
-`figures/fig/curves.json` and `figures/fig/e6a_retained.json` hold the values plotted in the paper,
-taken from the result archives in `results/`.
+Prompts: `source/data/n1_data.json`, a fixed split of databricks-dolly-15k; its SHA-256 is recorded in the file.
 
 ## Responsible disclosure
 
-The E8 finding concerns software in wide use. It was reported to the vLLM maintainers on 22 December 2026
-through their private security-advisory process, together with the remedy described in the paper
-(noise derived from a server-keyed pseudorandom function), before this repository was made public. No production service was queried.
+The mechanism studied in E8 concerns software in wide use. It was reported to the vLLM maintainers on 22 December 2026
+through their private security-advisory process, with the remedy described in the article. No production service was queried.
 
 ## License
 
-Code: MIT (see `LICENSE`). `n1_data.json` is derived from databricks-dolly-15k and keeps its
-CC BY-SA 3.0 license. Model weights are not included and remain under their own licenses.
+Code: MIT (see `LICENSE`). `n1_data.json` is derived from databricks-dolly-15k and keeps its CC BY-SA 3.0 license. Model
+weights are not included and remain under their own licenses.
 
 ## Citation
 
 ```bibtex
-@misc{richard2026price,
-  title  = {The Price of Shared Randomness: Logit Leakage and an Optimal Defense in {LLM} Speculative Decoding},
+@misc{richard2026untrusted,
+  title  = {Speculative Decoding with Untrusted Drafters: The Exact Price of Sharing Sampling Randomness},
   author = {Richard, Befoum Stephane and Xia, Qi and Luo, Jintao and Gao, Jianbin and Xia, Hu and Victor, Kombou and Gavilla, Tsabeng Nguimgo Inesse},
   year   = {2026},
   note   = {Manuscript}

@@ -1,0 +1,75 @@
+{
+ "smoke_overrides": {
+  "E13": {
+   "arms": {
+    "A10": {
+     "cal": [
+      "attacker_pilot",
+      0,
+      16
+     ],
+     "test": [
+      "test",
+      0,
+      16
+     ]
+    },
+    "A07": {
+     "cal": [
+      "attacker_pilot",
+      16,
+      32
+     ],
+     "test": [
+      "test",
+      16,
+      32
+     ]
+    },
+    "TP": {
+     "cal": [
+      "attacker_pilot",
+      32,
+      48
+     ],
+     "test": [
+      "pilot",
+      0,
+      16
+     ]
+    },
+    "FP": {
+     "n_test": 8
+    },
+    "OL": {
+     "cal": [
+      "attacker_pilot",
+      48,
+      64
+     ],
+     "test": [
+      "pilot",
+      16,
+      32
+     ]
+    },
+    "ID": {
+     "n_test": 4
+    }
+   },
+   "n_boot": 200,
+   "tim": {
+    "texts": 2,
+    "reps": 3
+   },
+   "x12": {
+    "n_boot": 50
+   }
+  },
+  "E6": {
+   "n_contexts_e6b": 16,
+   "log2_max": 10,
+   "mle_chunk": 8
+  }
+ }
+}

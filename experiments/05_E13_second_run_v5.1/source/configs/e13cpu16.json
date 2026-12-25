@@ -1,0 +1,213 @@
+{
+ "dtype": "bf16",
+ "E13": {
+  "n_new": 32,
+  "nmax": 8,
+  "sizes": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "q_per_row": 16,
+  "tree_rows": 8,
+  "gen_batch": 4,
+  "one_batch": 4,
+  "cal_blocks": [
+   0,
+   1
+  ],
+  "ks": [
+   1,
+   2,
+   4
+  ],
+  "n_boot": 200,
+  "arms": {
+   "A10": {
+    "cal": [
+     "attacker_pilot",
+     0,
+     12
+    ],
+    "test": [
+     "pilot",
+     0,
+     14
+    ]
+   },
+   "A07": {
+    "cal": [
+     "attacker_pilot",
+     12,
+     24
+    ],
+    "test": [
+     "pilot",
+     14,
+     28
+    ]
+   },
+   "TP": {
+    "cal": [
+     "attacker_pilot",
+     24,
+     36
+    ],
+    "test": [
+     "pilot",
+     28,
+     40
+    ]
+   },
+   "FP": {
+    "n_test": 6,
+    "dtype": "fp32"
+   },
+   "OL": {
+    "cal": [
+     "attacker_pilot",
+     36,
+     48
+    ],
+    "test": [
+     "pilot",
+     40,
+     52
+    ]
+   },
+   "ID": {
+    "n_test": 6
+   }
+  },
+  "std": {
+   "gamma": 4,
+   "every": 4,
+   "rows": 14,
+   "report": [
+    1,
+    2,
+    4
+   ]
+  },
+  "tim": {
+   "texts": 2,
+   "reps": 2,
+   "context": 12,
+   "sizes": [
+    1,
+    2,
+    4,
+    8
+   ]
+  },
+  "x12": {
+   "n_boot": 50
+  },
+  "chk": {
+   "nmax": 8,
+   "starts": [
+    0,
+    9,
+    20,
+    31
+   ]
+  },
+  "hyp": {
+   "H11r": {
+    "sizes": [
+     4,
+     8
+    ]
+   },
+   "H12": {
+    "sizes": [
+     2,
+     4,
+     8
+    ]
+   },
+   "H13": {
+    "sizes": [
+     4
+    ]
+   }
+  }
+ },
+ "E6": {
+  "n_new": 24,
+  "positions_per_prompt": 4,
+  "batch": 4,
+  "n_contexts_e6b": 12,
+  "log2_max": 9,
+  "mle_chunk": 6
+ },
+ "smoke_overrides": {
+  "E13": {
+   "arms": {
+    "A10": {
+     "cal": [
+      "attacker_pilot",
+      100,
+      104
+     ],
+     "test": [
+      "test",
+      0,
+      4
+     ]
+    },
+    "A07": {
+     "cal": [
+      "attacker_pilot",
+      104,
+      108
+     ],
+     "test": [
+      "test",
+      4,
+      8
+     ]
+    },
+    "TP": {
+     "cal": [
+      "attacker_pilot",
+      108,
+      112
+     ],
+     "test": [
+      "test",
+      8,
+      12
+     ]
+    },
+    "FP": {
+     "n_test": 2
+    },
+    "OL": {
+     "cal": [
+      "attacker_pilot",
+      112,
+      116
+     ],
+     "test": [
+      "test",
+      12,
+      16
+     ]
+    },
+    "ID": {
+     "n_test": 2
+    }
+   },
+   "tim": {
+    "texts": 1
+   }
+  },
+  "E6": {
+   "n_contexts_e6b": 4,
+   "log2_max": 7,
+   "mle_chunk": 4
+  }
+ }
+}

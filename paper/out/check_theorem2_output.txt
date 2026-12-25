@@ -1,0 +1,19 @@
+std   3000 laws | exactness error 3.3e-16 | acceptance above the ceiling in 2764 | price: median 6.34, 95th pct 98.3, max 1935 | smallest margins (i) -1.1e-07 (ii) +1.3e-03 (iii) +2.6e-04 (iv) +2.8e-01 (v) +1.4e-02
+rrs2  3000 laws | exactness error 4.7e-16 | acceptance above the ceiling in 1723 | price: median 9.98, 95th pct 157.8, max 138359 | smallest margins (i) -4.6e-08 (ii) +3.7e-01 (iii) +9.2e-01 (iv) +2.9e-01 (v) +1.1e-01
+match 3000 laws | exactness error 4.4e-16 | acceptance above the ceiling in 0 | price: median 1.00, 95th pct 1.0, max 1 | smallest margins (i) -2.2e-16 (ii) +1.1e-06 (iii) n/a (iv) +2.8e-01 (v) +0.0e+00
+icdf  3000 laws | exactness error 2.0e-15 | acceptance above the ceiling in 2647 | price: median 9.88, 95th pct 98.8, max 1383 | smallest margins (i) -8.4e-08 (ii) +2.3e-03 (iii) +5.2e-01 (iv) +3.8e-01 (v) n/a
+mix   3000 laws | exactness error 3.3e-16 | acceptance above the ceiling in 2767 | price: median 3.12, 95th pct 40.9, max 597 | smallest margins (i) +8.8e-07 (ii) +2.1e-04 (iii) +9.0e-04 (iv) +2.8e-01 (v) +9.3e-02
+violations: 0 of 15000
+two tokens, closed form q(1-p)/(q-p) against the computed price of the standard test:
+  p=0.5 q=0.6: closed form 3.0000, computed 3.0000, bound (i) 3.0000, acceptance 0.90, ceiling 0.50
+  p=0.9 q=0.95: closed form 1.9000, computed 1.9000, bound (i) 1.9000, acceptance 0.95, ceiling 0.90
+  p=0.9 q=0.99: closed form 1.1000, computed 1.1000, bound (i) 1.1000, acceptance 0.91, ceiling 0.90
+  p=0.5 q=0.51: closed form 25.5000, computed 25.5000, bound (i) 25.5000, acceptance 0.99, ceiling 0.50
+  p=0.3 q=0.35: closed form 4.9000, computed 4.9000, bound (i) 4.9000, acceptance 0.95, ceiling 0.70
+the price of the standard test as the drafter improves (five tokens, q = P tilted by eps):
+  eps=1.0   acceptance 0.793  price     32.1  bound (ii)    1.9
+  eps=0.3   acceptance 0.926  price     40.4  bound (ii)    4.9
+  eps=0.1   acceptance 0.974  price     83.4  bound (ii)   13.7
+  eps=0.03  acceptance 0.992  price    249.5  bound (ii)   44.5
+  eps=0.01  acceptance 0.997  price    726.7  bound (ii)  132.7
+smallest price*trK/g over the exact protocols above (1 would match SSG): std 1.006, rrs2 1.082, icdf 1.007, mix 1.025

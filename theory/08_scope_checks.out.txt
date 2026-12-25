@@ -1,0 +1,34 @@
+== (a) P_r = softmax(a_r psi + z_r): lossless for P := E_r P_r, regular, tilt slope depends on r ==
+   (directions are read in the logit coordinates of P; exact finite-R computation)
+400 random rules: min trace inflation x (1-gamma) = 1.005635, min worst-direction inflation x (1-gamma) = 1.020208
+generalised eigenvalues of I - Sigma K^+ Sigma: min over rules 7.14e-04 (>= 0 up to rounding), max 2.978
+
+== (a') control: common tilt (a_r = 1), the matrix frontier is attained ==
+max |eigenvalue of I - Sigma K^+ Sigma| = 8.7e-15
+
+== (b) cell drawn privately, shared noise inside the cell: one direction keeps inflation 1 ==
+P=(.3,.3,.2,.2): gamma = 0.242, 1/(1-gamma) = 1.319, inflation along 1_A = 1.000000
+peaked: gamma = 0.465, 1/(1-gamma) = 1.870, inflation along 1_A = 1.000000
+
+== (c) 8 H^2 / t^2 as t -> 0, single-logit direction, P = Zipf(8) ==
+t=0.1: inflation private 1.031; SSG a=0.5: 2.058 (1/a = 2); SSG a=0.2: 5.145 (1/a = 5); Gumbel (L = TV) 83; TS 0.8 (L >= 0.8 TV) >= 66
+t=0.03: inflation private 1.009; SSG a=0.5: 2.014 (1/a = 2); SSG a=0.2: 5.047 (1/a = 5); Gumbel (L = TV) 269; TS 0.8 (L >= 0.8 TV) >= 215
+t=0.01: inflation private 1.003; SSG a=0.5: 2.002 (1/a = 2); SSG a=0.2: 5.016 (1/a = 5); Gumbel (L = TV) 803; TS 0.8 (L >= 0.8 TV) >= 642
+
+== (d) |A_SSG - A_Gumbel| <= alpha min(sigma_P, sigma_Q) ==
+36 cases: (A_SSG - A_Gumbel) / (alpha min sigma) in [-0.927, 0.002]  (must lie in [-1, 1])
+
+== (e) 128-draw estimator of A_SSG where the drafter gives the target's near-certain token a small probability ==
+alpha=0.2, sigma_P=0.0031, Q(top)=0.039: mean of 192000 draws minus bound +0.00153 (se 0.00041); single 128-draw estimates more than 4 of their own SE below the bound: 1.2% (0.003% if normal)
+alpha=0.02, sigma_P=0.008, Q(top)=0.153: mean of 192000 draws minus bound +0.00020 (se 0.00082); single 128-draw estimates more than 4 of their own SE below the bound: 0.2% (0.003% if normal)
+alpha=0.05, sigma_P=0.0497, Q(top)=0.007: mean of 192000 draws minus bound +0.00320 (se 0.00031); single 128-draw estimates more than 4 of their own SE below the bound: 6.1% (0.003% if normal)
+
+== (f) constants of Theorem 3 ==
+ln(9/8)/4 = 0.029446 >= 0.0294; -ln(1-0.79) = 1.5606 <= 2*0.79 = 1.58
+(i)   (9/8) e^1.5 = 5.0419 <= 5.05;  0.005831 >= 0.0057
+(ii)  (e^x - 1)/x <= e^x: 3 e^1.5 = 13.4451 <= 13.45;  0.002189 >= 0.0021
+(iii) 9 e / 8 = 3.05807;  0.009629 >= 0.0095
+      Chebyshev: 9/(1/6) = 54; union bound 4 exp(-ln 12) = 0.3333 <= 1/3
+20,000 random models: largest log(P/P') / (3 eps) = 1.000000 (must be <= 1); largest per-round leakage of the full draw = 0.357
+largest L at eps = 1/2 over P_k: full draw 0.3584 = tanh(3/8) = 0.3584; private 0.0664; SSG <= e/32 = 0.0849; all <= 0.36 <= 0.79
+slack event: closed form and lower bound P_a P_b x / e hold on 300 random cases

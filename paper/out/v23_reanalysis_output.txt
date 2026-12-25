@@ -1,0 +1,53 @@
+qwen: n=300 top-1 median 0.951, above 0.9 in 57%
+   private          rounds    27356 [12634; 43809] | hesitant contexts (n=129): rounds 1685
+   ssg_0.5          rounds    10850 [7073; 20360] saving 2.52 [1.56; 3.09] | squared-error ratio at 65536 rounds 2.1 [1.6; 3.0] | hesitant contexts (n=129): rounds 844 saving 2.00 [1.58; 2.58]
+   ssg_0.2          rounds     6388 [3246; 12944] saving 4.28 [2.94; 6.09] | squared-error ratio at 65536 rounds 5.1 [3.4; 6.6] | hesitant contexts (n=129): rounds 370 saving 4.55 [3.53; 5.97]
+   ssg_0.1          rounds     3285 [1593; 6458] saving 8.33 [5.49; 10.34] | squared-error ratio at 65536 rounds 10.0 [7.9; 15.8] | hesitant contexts (n=129): rounds 172 saving 9.82 [8.03; 11.88]
+   ssg_0.05         rounds     2400 [1067; 4782] saving 11.40 [8.02; 15.42] | squared-error ratio at 65536 rounds 21.5 [16.1; 30.1] | hesitant contexts (n=129): rounds 141 saving 11.95 [9.59; 15.89]
+   gumbel           rounds     2014 [1090; 4725] saving 13.58 [8.94; 16.58] | squared-error ratio at 65536 rounds 566.0 [171.3; 1047.5] | hesitant contexts (n=129): rounds 131 saving 12.84 [10.62; 16.73]
+   ts_0.5           rounds     3968 [2011; 8257] saving 6.89 [4.75; 8.53] | squared-error ratio at 65536 rounds 92.1 [44.7; 333.8]
+   ts_0.8           rounds     2524 [1373; 5462] saving 10.84 [7.53; 13.48] | squared-error ratio at 65536 rounds 335.4 [126.4; 716.8]
+   ts_0.9           rounds     2356 [1261; 4816] saving 11.61 [8.15; 14.19] | squared-error ratio at 65536 rounds 501.3 [154.3; 932.9]
+   private_jeffreys rounds    22867 [12928; 41061] saving 1.20 [0.84; 1.51] | squared-error ratio at 65536 rounds 1.2 [0.8; 1.7]
+olmo: n=300 top-1 median 0.898, above 0.9 in 50%
+   private          rounds     8178 [4765; 11266] | hesitant contexts (n=151): rounds 1099
+   ssg_0.5          rounds     3608 [2439; 5894] saving 2.27 [1.67; 2.69] | squared-error ratio at 65536 rounds 2.8 [2.1; 3.6] | hesitant contexts (n=151): rounds 611 saving 1.80 [1.41; 2.12]
+   ssg_0.2          rounds     1515 [979; 3054] saving 5.40 [3.43; 6.53] | squared-error ratio at 65536 rounds 6.2 [4.7; 7.9] | hesitant contexts (n=151): rounds 246 saving 4.48 [3.27; 5.24]
+   ssg_0.1          rounds      949 [616; 1632] saving 8.61 [6.11; 10.18] | squared-error ratio at 65536 rounds 11.6 [8.9; 16.0] | hesitant contexts (n=151): rounds 172 saving 6.40 [5.13; 8.18]
+   ssg_0.05         rounds      591 [402; 1009] saving 13.84 [9.63; 16.13] | squared-error ratio at 65536 rounds 21.8 [17.9; 29.1] | hesitant contexts (n=151): rounds 106 saving 10.42 [8.46; 12.44]
+   gumbel           rounds      560 [327; 800] saving 14.61 [11.38; 18.14] | squared-error ratio at 65536 rounds 1974.7 [1042.4; 3067.4] | hesitant contexts (n=151): rounds 91 saving 12.05 [9.75; 14.55]
+   ts_0.5           rounds      889 [687; 1613] saving 9.20 [6.33; 10.51] | squared-error ratio at 65536 rounds 425.5 [255.1; 838.5]
+   ts_0.8           rounds      630 [417; 949] saving 12.98 [9.52; 14.91] | squared-error ratio at 65536 rounds 1167.3 [583.9; 2030.8]
+   ts_0.9           rounds      579 [354; 901] saving 14.11 [10.42; 16.44] | squared-error ratio at 65536 rounds 1589.6 [786.3; 2423.0]
+   private_jeffreys rounds     6605 [3936; 11535] saving 1.24 [0.89; 1.58] | squared-error ratio at 65536 rounds 1.4 [1.1; 1.8]
+error ratio from 8,192 rounds on, both families: {'ssg_0.5': [1.61, 2.82], 'ssg_0.2': [3.38, 6.72], 'ssg_0.1': [7.95, 14.56], 'ssg_0.05': [15.4, 22.75], 'gumbel': [56.26, 1974.74], 'ts_0.5': [16.26, 425.53]}
+H15 ratio OLMo/Qwen {'ssg_0.5': (0.899, [0.63, 1.47]), 'ssg_0.2': (1.26, [0.71, 1.86])}
+A10|d1 terciles {'low': (0.235, 8.4, [7.2, 9.6]), 'mid': (0.308, 13.7, [12.5, 15.0]), 'high': (0.378, 15.7, [14.6, 16.8])} positions {'0-16': (0.22, 7.0), '16-32': (0.27, 11.4), '32-48': (0.29, 11.3), '48-64': (0.32, 11.3), '64-80': (0.33, 11.7), '80-96': (0.33, 12.9)}
+A10|d2 terciles {'low': (0.235, 14.2, [12.6, 15.9]), 'mid': (0.308, 20.2, [18.7, 21.8]), 'high': (0.378, 23.5, [21.9, 25.0])} positions {'0-16': (0.22, 10.1), '16-32': (0.27, 15.1), '32-48': (0.29, 18.8), '48-64': (0.32, 16.7), '64-80': (0.33, 18.8), '80-96': (0.33, 20.9)}
+OL|od terciles {'low': (0.287, 15.3, [13.5, 17.3]), 'mid': (0.349, 17.7, [16.0, 19.3]), 'high': (0.412, 22.3, [20.3, 24.3])} positions {'0-16': (0.28, 18.3), '16-32': (0.33, 15.9), '32-48': (0.34, 16.2), '48-64': (0.36, 19.6), '64-80': (0.36, 19.5), '80-96': (0.37, 16.9)}
+A07|d1 terciles {'low': (0.159, 4.8, [3.8, 5.8]), 'mid': (0.214, 6.7, [5.7, 7.7]), 'high': (0.268, 8.1, [7.2, 8.9])} positions {'0-16': (0.16, 3.9), '16-32': (0.19, 4.6), '32-48': (0.21, 5.9), '48-64': (0.22, 6.9), '64-80': (0.23, 5.7), '80-96': (0.23, 6.2)}
+A07|d2 terciles {'low': (0.159, 7.4, [6.1, 8.7]), 'mid': (0.214, 10.9, [9.6, 12.3]), 'high': (0.268, 12.0, [10.8, 13.1])} positions {'0-16': (0.16, 6.0), '16-32': (0.19, 8.2), '32-48': (0.21, 9.3), '48-64': (0.22, 9.0), '64-80': (0.23, 10.6), '80-96': (0.23, 10.7)}
+prompts {'A10|d1': {'n': 500, 'n_passage': 127, 'gain_passage': 0.12107258938244847, 'gain_other': 0.13159844415632516}, 'A10|d2': {'n': 500, 'n_passage': 127, 'gain_passage': 0.16482084690553744, 'gain_other': 0.2082583258325832}, 'OL|od': {'n': 300, 'n_passage': 0}}
+A10 ceiling 0.773
+   ideal|ssg0.5   acceptance minus ceiling +11.7 points [+11.5; +12.0], above it in 100% of the texts
+   ideal|ssg0.2   acceptance minus ceiling +18.4 points [+18.0; +18.8], above it in 100% of the texts
+   d1|standard    acceptance minus ceiling -11.7 points [-12.2; -11.2], above it in 1% of the texts
+   d1|none        acceptance minus ceiling -15.5 points [-15.9; -15.2], above it in 0% of the texts
+   d1|ssg0.5      acceptance minus ceiling -11.8 points [-12.2; -11.3], above it in 0% of the texts
+   d1|ssg0.2      acceptance minus ceiling -10.7 points [-11.1; -10.2], above it in 2% of the texts
+   d1|full        acceptance minus ceiling -10.6 points [-11.1; -10.1], above it in 2% of the texts
+   d2|standard    acceptance minus ceiling -3.5 points [-3.9; -3.1], above it in 20% of the texts
+   d2|none        acceptance minus ceiling -10.6 points [-10.9; -10.4], above it in 0% of the texts
+   d2|ssg0.5      acceptance minus ceiling -5.7 points [-6.0; -5.3], above it in 7% of the texts
+   d2|ssg0.2      acceptance minus ceiling -4.2 points [-4.7; -3.8], above it in 18% of the texts
+   d2|full        acceptance minus ceiling -4.0 points [-4.4; -3.5], above it in 20% of the texts
+OL ceiling 0.741
+   ideal|ssg0.5   acceptance minus ceiling +13.4 points [+13.1; +13.8], above it in 100% of the texts
+   ideal|ssg0.2   acceptance minus ceiling +21.0 points [+20.6; +21.5], above it in 100% of the texts
+   od|standard    acceptance minus ceiling -5.0 points [-5.5; -4.5], above it in 11% of the texts
+   od|none        acceptance minus ceiling -13.2 points [-13.6; -12.8], above it in 0% of the texts
+   od|ssg0.5      acceptance minus ceiling -7.9 points [-8.4; -7.4], above it in 2% of the texts
+   od|ssg0.2      acceptance minus ceiling -6.4 points [-7.0; -5.8], above it in 9% of the texts
+   od|full        acceptance minus ceiling -6.0 points [-6.6; -5.5], above it in 11% of the texts
+exponent {'mean': 1.964, 'per_condition': {'A10|d1': 2.005, 'A10|d2': 1.904, 'A07|d1': 2.098, 'A07|d2': 1.859}, 'max_error_new_prices_b1.8': 0.03373985190413431, 'max_error_new_prices_b1.9': 0.014322868393989663, 'max_error_new_prices_b2.0': 0.013745463892160414, 'max_error_new_prices_b2.1': 0.027868492024686276}
+precision {'signed_mean_registered_points': 0.05467097417857225}

@@ -1,0 +1,4 @@
+contexts 1000 | mean max P 0.7886
+Qwen 0.5B: standard test accepts 0.643 on average; above max P in 22.0% of contexts, by 0.118 on average there (largest 0.577)
+Qwen 1.5B: standard test accepts 0.724 on average; above max P in 32.5% of contexts, by 0.128 on average there (largest 0.501)
+sharper budget: largest (tail - bound) +0.0000 (theory <= 0); largest mean/bound for N = 1, 4, 16 leaves: 0.66, 0.74, 0.78; nothing shared only: 0.78

@@ -1,0 +1,4 @@
+fixed prompt,  alpha=0.5: transcripts 0.3961 +- 0.0016 | KL(texts)/alpha = 0.3973 | z = -0.73
+adaptive user, alpha=0.5: transcripts 0.4065 | mean of visited divergences / alpha = 0.4061 | difference +0.0004 +- 0.0015
+fixed prompt,  alpha=0.2: transcripts 0.9943 +- 0.0032 | KL(texts)/alpha = 0.9933 | z = +0.31
+adaptive user, alpha=0.2: transcripts 1.0406 | mean of visited divergences / alpha = 1.0475 | difference -0.0069 +- 0.0029

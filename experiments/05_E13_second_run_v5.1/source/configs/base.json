@@ -1,0 +1,370 @@
+{
+ "version": "5.0",
+ "dtype": "bf16",
+ "paths": {
+  "models_root": "B3_run/models",
+  "data": "data/n1_data.json"
+ },
+ "models": {
+  "target": "Qwen2.5-7B-Instruct",
+  "d1": "Qwen2.5-0.5B-Instruct",
+  "d2": "Qwen2.5-1.5B-Instruct",
+  "olmo": "OLMo-2-1124-7B-Instruct",
+  "od": "OLMo-2-0425-1B-Instruct"
+ },
+ "keys": {
+  "e13": 6181540277230936431,
+  "sample": 2601004754268738066,
+  "ssg": 7311915423551201917,
+  "extraction": 3447326917882166733
+ },
+ "E13": {
+  "n_new": 128,
+  "gen_batch": 32,
+  "one_batch": 8,
+  "cal_blocks": [
+   1,
+   5
+  ],
+  "ks": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "nmax": 64,
+  "sizes": [
+   1,
+   8,
+   16,
+   32,
+   64
+  ],
+  "q_per_row": 16,
+  "tree_rows": 128,
+  "n_boot": 2000,
+  "arms": {
+   "A10": {
+    "target": "target",
+    "drafters": [
+     "d1",
+     "d2"
+    ],
+    "temp": 1.0,
+    "code": 1010,
+    "alphas": [
+     0.8,
+     0.65,
+     0.5,
+     0.35,
+     0.2,
+     0.1
+    ],
+    "cal": [
+     "attacker_confirm",
+     0,
+     200
+    ],
+    "test": [
+     "human_confirm",
+     0,
+     500
+    ]
+   },
+   "A07": {
+    "target": "target",
+    "drafters": [
+     "d1",
+     "d2"
+    ],
+    "temp": 0.7,
+    "code": 707,
+    "alphas": [
+     0.8,
+     0.65,
+     0.5,
+     0.35,
+     0.2,
+     0.1
+    ],
+    "cal": [
+     "attacker_confirm",
+     200,
+     400
+    ],
+    "test": [
+     "human_confirm",
+     500,
+     1000
+    ]
+   },
+   "TP": {
+    "target": "target",
+    "drafters": [
+     "d1",
+     "d2"
+    ],
+    "temp": 1.0,
+    "top_p": 0.95,
+    "code": 1095,
+    "alphas": [
+     0.5,
+     0.2
+    ],
+    "cal": [
+     "pilot",
+     100,
+     300
+    ],
+    "test": [
+     "human_pilot",
+     0,
+     300
+    ]
+   },
+   "FP": {
+    "src": "A10",
+    "dtype": "fp32",
+    "n_test": 64,
+    "rules": [
+     "none",
+     "ssg0.5",
+     "ssg0.2",
+     "full"
+    ],
+    "one_batch": 4
+   },
+   "OL": {
+    "target": "olmo",
+    "drafters": [
+     "od"
+    ],
+    "temp": 1.0,
+    "code": 2010,
+    "alphas": [
+     0.5,
+     0.2
+    ],
+    "optional": true,
+    "cal": [
+     "attacker_confirm",
+     0,
+     200
+    ],
+    "test": [
+     "confirm",
+     0,
+     300
+    ]
+   },
+   "ID": {
+    "src": "A10",
+    "drafters": [
+     "target"
+    ],
+    "ideal_scores": 100.0,
+    "n_test": 100,
+    "optional": true,
+    "rules": [
+     "none",
+     "ssg0.5",
+     "ssg0.2",
+     "ssg0.1",
+     "full"
+    ]
+   }
+  },
+  "plan": {
+   "0": [
+    "A10.gen",
+    "A10.cal",
+    "A10.one",
+    "A10.tree.d2",
+    "A10.tree.d1",
+    "A10.std.d2",
+    "A10.std.d1",
+    "ID.tree.target",
+    "TIM",
+    "X12.qwen",
+    "FP.one",
+    "FP.tree.d2",
+    "FP.tree.d1"
+   ],
+   "1": [
+    "A07.gen",
+    "A07.cal",
+    "A07.one",
+    "A07.tree.d2",
+    "A07.tree.d1",
+    "A07.std.d2",
+    "A07.std.d1",
+    "TP.gen",
+    "TP.cal",
+    "TP.one",
+    "TP.tree.d2",
+    "TP.tree.d1",
+    "OL.gen",
+    "OL.cal",
+    "OL.one",
+    "OL.tree.od",
+    "OL.std.od",
+    "X12.olmo"
+   ]
+  },
+  "std": {
+   "gamma": 16,
+   "every": 8,
+   "rows": 112,
+   "report": [
+    1,
+    8,
+    16
+   ]
+  },
+  "tim": {
+   "arm": "A10",
+   "texts": 8,
+   "reps": 5,
+   "context": 64,
+   "sizes": [
+    1,
+    8,
+    16,
+    32,
+    64
+   ]
+  },
+  "x12": {
+   "families": {
+    "qwen": "target",
+    "olmo": "olmo"
+   },
+   "split": "pilot",
+   "alphas": [
+    0.5,
+    0.2
+   ],
+   "eps_ladder": [
+    0.1,
+    0.15,
+    0.2,
+    0.3
+   ],
+   "tolerance": 0.25,
+   "n_boot": 500
+  },
+  "chk": {
+   "nmax": 16,
+   "starts": [
+    0,
+    21,
+    64,
+    127
+   ],
+   "rel": 0.25,
+   "text": "The harbour master counted nine grey ships before noon, and wrote each name in a ledger that nobody else was allowed to read. "
+  },
+  "hyp": {
+   "H11r": {
+    "arm": "A10",
+    "alpha": 0.2,
+    "sizes": [
+     32,
+     64
+    ],
+    "min_gain": 0.05,
+    "min_retention": 0.8
+   },
+   "H12": {
+    "arms": [
+     "A10",
+     "A07"
+    ],
+    "new_alphas": [
+     0.8,
+     0.65,
+     0.35,
+     0.1
+    ],
+    "old_alphas": [
+     0.5,
+     0.2
+    ],
+    "sizes": [
+     8,
+     16,
+     32,
+     64
+    ],
+    "tolerance": 0.04
+   },
+   "H13": {
+    "arm": "TP",
+    "alpha": 0.2,
+    "sizes": [
+     32
+    ],
+    "min_retention": 0.8
+   },
+   "H14": {
+    "arms": [
+     "A10",
+     "A07"
+    ],
+    "tolerance": 0.05
+   },
+   "H16": {
+    "arm": "A10",
+    "alpha": 0.2,
+    "delay_ms": 50
+   }
+  },
+  "throughput": {
+   "delays_ms": [
+    0,
+    10,
+    25,
+    50,
+    100,
+    200,
+    300
+   ]
+  },
+  "core_arms": [
+   "A10",
+   "A07"
+  ]
+ },
+ "E6": {
+  "n_new": 128,
+  "positions_per_prompt": 8,
+  "batch": 16,
+  "m": 64,
+  "K": 10,
+  "K_primary": 5,
+  "n_contexts_e6b": 300,
+  "log2_max": 16,
+  "ssg_alphas_extraction": [
+   1.0,
+   0.5,
+   0.2,
+   0.1,
+   0.05
+  ],
+  "ts_lams": [
+   0.5,
+   0.8,
+   0.9
+  ],
+  "chunk": 16,
+  "mle_chunk": 20,
+  "ridge": 0.0001,
+  "eps": [
+   0.3,
+   0.2,
+   0.15,
+   0.1,
+   0.05
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+A. arbitrary rules: largest (tail - bound) = -0.0000 (theory <= 0); largest mean/bound for N = 1, 4, 16 leaves: 0.49, 0.49, 0.49
+B. contexts: Gini from 0.0008 to 0.827, median 0.177
+   price    2: drafter = target, resolved uncertainty 1.437 +- 0.008, theory 1.431; best single chain 2.241 (theory between 1 and 4); accepted run 22.3 tokens; unfinished 0
+   price    5: drafter = target, resolved uncertainty 4.429 +- 0.023, theory 4.434; best single chain 6.533 (theory between 4 and 10); accepted run 60.0 tokens; unfinished 0
+   price   10: drafter = target, resolved uncertainty 9.501 +- 0.049, theory 9.437; best single chain 13.943 (theory between 9 and 20); accepted run 127.9 tokens; unfinished 0
+C. no public randomness: min[worst integrity loss - (acceptance - max P)] = 0.00e+00 (theory >= 0) | 59s
