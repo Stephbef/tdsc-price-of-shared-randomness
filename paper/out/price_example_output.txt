@@ -1,0 +1,5 @@
+law [0.5, 0.25, 0.15, 0.1], ceiling 0.5, Gini index 0.6550; acceptance of an ideal drafter at prices 2, 5, 10: {2: 0.7634254092010879, 5: 0.9081928022430598, 10: 0.9543287234700121}
+SSG over the floor: largest ratio 1.389 (at price 77); values at prices above 20: [1.369, 1.373, 1.374, 1.375, 1.382, 1.373, 1.379, 1.379, 1.38, 1.378, 1.381, 1.389, 1.383, 1.376, 1.381, 1.378, 1.384, 1.382, 1.376, 1.377]
+standard test: 1200 random drafters, 99.8% above SSG at the same acceptance, median ratio 2.50, smallest price over the floor 1.004
+one draw, close to the average: {'1': [0.5, 0.25, 0.15, 0.1], '2': [0.219, 0.765, 0.016, 0.001], '5': [0.093, 0.907, 0.0, 0.0], 'inf': [0.0, 1.0, 0.0, 0.0]} | best guess right in the 200,000 nested draws: {'2': 0.763955, '5': 0.907275}
+copula at the collision probability of SSG: {'2': {'weight': 0.87650146484375, 'price': 2.23310431457044, 'acceptance': 0.7590379025887443}, '5': {'weight': 0.9823615722656249, 'price': 5.685418574689124, 'acceptance': 0.9063897969676007}}

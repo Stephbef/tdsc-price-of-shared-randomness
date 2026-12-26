@@ -1,67 +1,41 @@
-"""Fig. 2: (a) gain against price, (b) share of the full-sharing gain kept, (c) observer's advantage against the number of draws.
-usage: make_fig_results.py <e13_independent.json> <v23_reanalysis.json> <out.pdf>"""
-import json, sys, numpy as np, matplotlib
-matplotlib.use("Agg"); import matplotlib.pyplot as plt
-IND, REAN, OUTPDF = sys.argv[1:4]
-def apply_figure_style(sizes=(9, 8, 7)):
-    b, m_, s_ = sizes
-    plt.rcParams.update({"font.size": b, "axes.labelsize": b, "axes.titlesize": b, "legend.fontsize": m_, "xtick.labelsize": s_, "ytick.labelsize": s_, "axes.spines.top": False, "axes.spines.right": False,
-                         "xtick.direction": "out", "ytick.direction": "out", "legend.frameon": False, "axes.titlelocation": "left", "axes.titleweight": "regular", "savefig.dpi": 400})
-def panel_letter(ax, letter, dx=-0.18, dy=1.02): ax.text(dx, dy, letter, transform=ax.transAxes, fontsize=plt.rcParams["font.size"] + 1, fontweight="bold", va="bottom", ha="left")
-I, R = json.load(open(IND)), json.load(open(REAN)); apply_figure_style(sizes=(8.5, 7.8, 7.4))
-plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Liberation Serif", "TeX Gyre Termes", "Nimbus Roman", "Times", "DejaVu Serif"], "mathtext.fontset": "stix", "pdf.fonttype": 42, "axes.linewidth": 0.6, "savefig.bbox": "standard"})
-C = {"d1": "#0B5FA5", "d2": "#C2491D", "od": "#0B7F63", "id": "#6b6b6b"}; MK = {"d1": "o", "d2": "s", "od": "^"}; DK = {"d1": "#084A82", "d2": "#96370F", "od": "#075D48"}
-XINF = 22.0
-def px(rule): return XINF if rule == "full" else 1 / float(rule[3:])
-fig, ax = plt.subplots(1, 3, figsize=(7.16, 2.36)); fig.subplots_adjust(left=0.052, right=0.955, bottom=0.165, top=0.955, wspace=0.25)
-# ---- (a) gain in tokens per target pass against the price of a round
+"""Fig. 3 (v2.4): (a) gain in tokens per target pass against the price, (b) share of the full-sharing gain kept, (c), (d) error of an observer against the number of draws.
+usage: make_fig_results.py <e13_independent.json> <v24_extra.json> <out.pdf>"""
+import json, os, sys, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from fig_common import *
+IND, EXTRA, OUTPDF = sys.argv[1:4]; I, Q = json.load(open(IND)), json.load(open(EXTRA)); plt = setup(sizes=(8.4, 7.6, 7.2)); W, H = 7.16, 2.02
+fig = plt.figure(figsize=(W, H)); B, T = 0.178, 0.905; ax = [fig.add_axes([l, B, w, T - B]) for l, w in ((0.0465, 0.2065), (0.309, 0.190), (0.558, 0.177), (0.780, 0.177))]
+C = {"d1": "#A98BD3", "d2": "#5A3A8E", "od": "#2F6FB7"}; DK = {"d1": "#7550AB", "d2": "#4B2E7A", "od": "#1B4B85"}; MK = {"d1": "o", "d2": "s", "od": "^"}; MS = {"d1": 3.6, "d2": 3.3, "od": 4.0}; XINF = 21.0
+px = lambda r: XINF if r == "full" else 1 / float(r[3:])
+# ---- (a) gain at 32 nodes, second run
 a = ax[0]
-def series(arm, d, **kw):
-    g = I["arms"][arm][d]["sizes"]["32"]["gain"]; rules = [r for r in g]; x = np.array([px(r) for r in rules]); y = np.array([100 * g[r][0] for r in rules]); lo = np.array([100 * g[r][1] for r in rules]); hi = np.array([100 * g[r][2] for r in rules])
-    fin = x < XINF; a.plot(x[fin], y[fin], **kw); a.errorbar(x, y, yerr=[y - lo, hi - y], fmt="none", ecolor=kw["color"], elinewidth=0.6, capsize=1.2)
-    a.plot(x[~fin], y[~fin], linestyle="none", marker=kw["marker"], color=kw["color"], markersize=kw["markersize"], markerfacecolor=kw.get("markerfacecolor", kw["color"]), markeredgewidth=0.7)
-    a.plot([x[fin][-1], XINF], [y[fin][-1], y[~fin][0]], color=kw["color"], linewidth=0.6, linestyle=":")
-series("A10", "d2", color=C["d2"], marker="s", markersize=3.2, linewidth=1.1)
-series("OL", "od", color=C["od"], marker="^", markersize=3.6, linewidth=1.1)
-series("A10", "d1", color=C["d1"], marker="o", markersize=3.2, linewidth=1.1)
-series("A07", "d2", color=C["d2"], marker="s", markersize=3.2, linewidth=0.8, linestyle="--", markerfacecolor="white")
-series("A07", "d1", color=C["d1"], marker="o", markersize=3.2, linewidth=0.8, linestyle="--", markerfacecolor="white")
-a.set_xscale("log"); a.set_xlim(1.0, 30); a.set_ylim(0, 30); a.set_xticks([1.25, 2, 5, 10, XINF]); a.set_xticklabels(["1.25", "2", "5", "10", r"$\infty$"]); a.minorticks_off()
-a.set_xlabel(r"Price $\kappa=1/\alpha$"); a.set_ylabel("Gain in tokens per target pass (%)")
-for y_, d, s in ((28.0, "d2", "Qwen, 1.5B drafter"), (25.6, "od", "OLMo-2, 1B drafter"), (23.2, "d1", "Qwen, 0.5B drafter")):
-    a.plot([1.13], [y_], MK[d], color=C[d], markersize=3.4); a.text(1.3, y_, s, color=DK[d], fontsize=7.4, ha="left", va="center")
-a.text(1.08, 20.8, "dashed: $T=0.7$", color="#4a4a4a", fontsize=7.4, ha="left", va="center")
-a.axvspan(15, 30, color="#eceef1", zorder=0, linewidth=0); a.text(21.2, 0.8, "full\nsharing", fontsize=7.4, ha="center", va="bottom", color="#4a4a4a")
-
+for arm, d in (("A07", "d1"), ("A07", "d2"), ("A10", "d1"), ("OL", "od"), ("A10", "d2")):
+    g = I["arms"][arm][d]["sizes"]["32"]["gain"]; rules = sorted(g, key=px); x = np.array([px(r) for r in rules]); y, lo, hi = (100 * np.array([g[r][i] for r in rules]) for i in range(3)); cool = arm == "A07"; fin = x < XINF
+    a.plot(np.r_[1.0, x[fin]], np.r_[0.0, y[fin]], color=C[d], linewidth=1.0, linestyle=(0, (3.2, 1.8)) if cool else "-", zorder=3); a.plot([x[fin][-1], XINF], [y[fin][-1], y[~fin][0]], color=C[d], linewidth=0.7, linestyle=(0, (1, 1.6)), zorder=3)
+    a.errorbar(x, y, yerr=[y - lo, hi - y], fmt=MK[d], color=C[d], markersize=MS[d], markerfacecolor="#FFFFFF" if cool else C[d], markeredgewidth=0.8, elinewidth=0.7, capsize=0, zorder=4)
+a.axvspan(15.2, 30, color="#FBEDEC", zorder=0, linewidth=0); a.text(21.3, 0.6, "all\nshared", fontsize=7.4, ha="center", va="bottom", color=PTEXT["inf"], linespacing=1.0)
+a.set_xscale("log"); a.set_xlim(1.0, 30); a.set_ylim(0, 32); a.set_yticks([0, 5, 10, 15, 20, 25, 30]); a.set_xticks([1, 2, 5, 10, XINF]); a.set_xticklabels(["1", "2", "5", "10", "∞"]); a.minorticks_off(); a.set_xlabel(r"Price $\kappa$"); a.set_ylabel("Gain in tokens per pass (%)")
+for y_, d, s in ((30.6, "d2", "Qwen, 1.5B drafter"), (27.7, "od", "OLMo-2, 1B drafter"), (24.8, "d1", "Qwen, 0.5B drafter")): a.plot([1.14], [y_], MK[d], color=C[d], markersize=MS[d], zorder=6); a.text(1.30, y_, s, color=DK[d], fontsize=7.4, ha="left", va="center", zorder=6)
+a.text(3.2, 2.4, r"open: $T=0.7$", color=INK, fontsize=7.4, ha="left", va="center")
 # ---- (b) share of the full-sharing gain that each price keeps
-b = ax[1]; kap = np.geomspace(1.0, 12.5, 200); b.plot(kap, 1 - 1 / kap**2, color="#222222", linewidth=1.0, zorder=1)
-b.fill_between(kap, np.clip(1 - 1 / kap**2 - 0.04, 0, None), 1 - 1 / kap**2 + 0.04, color="#e3e6ea", linewidth=0, zorder=0)
-H12 = I["H12"]["alphas"]; off = {"A10|d1": 0.965, "A10|d2": 0.988, "A07|d1": 1.012, "A07|d2": 1.035}
-for al, v in H12.items():
-    k = v["price"]
-    for c, w in v["per_condition"].items():
-        arm, d = c.split("|"); b.errorbar(k * off[c], w[0], yerr=[[w[0] - w[1]], [w[2] - w[0]]], fmt=MK[d], color=C[d], markersize=3.0, markerfacecolor=C[d] if arm == "A10" else "white", markeredgewidth=0.7, elinewidth=0.5, capsize=0, zorder=3)
-for r, w in I["arms"]["OL"]["od"]["kept"].items(): b.errorbar(px(r) * 1.07, w[0], yerr=[[w[0] - w[1]], [w[2] - w[0]]], fmt="^", color=C["od"], markersize=3.4, elinewidth=0.5, zorder=3)
-for r, w in I["arms"]["ID"]["target"]["kept"].items(): b.errorbar(px(r), w[0], yerr=[[w[0] - w[1]], [w[2] - w[0]]], fmt="D", color=C["id"], markersize=3.0, markerfacecolor="white", markeredgewidth=0.8, elinewidth=0.5, zorder=3)
-b.set_xscale("log"); b.set_xlim(1.0, 12.5); b.set_ylim(0, 1.06); b.set_xticks([1.25, 2, 5, 10]); b.set_xticklabels(["1.25", "2", "5", "10"]); b.minorticks_off()
-b.set_xlabel(r"Price $\kappa$"); b.set_ylabel("Share of the full-sharing gain kept")
-b.annotate(r"$1-1/\kappa^{2}$", xy=(1.62, 1 - 1 / 1.62**2), xytext=(1.10, 0.86), fontsize=8, arrowprops=dict(arrowstyle="-", linewidth=0.5, color="#222222"))
-b.text(5.7, 0.42, "ideal drafter\n(target itself)", fontsize=7.4, color="#4a4a4a", ha="center", va="top")
-b.text(12.0, 0.05, "other drafters: symbols as in (a)", fontsize=7.4, color="#4a4a4a", ha="right", va="bottom")
-
-# ---- (c) observer's advantage: squared error with private sampling over squared error with the public part, median over contexts and gaps
-c = ax[2]; COL = {"ssg_0.5": "#7FB2DD", "ssg_0.2": "#2F7FC1", "ssg_0.1": "#0A3F73", "gumbel": "#C2491D"}; LAB = {"ssg_0.5": r"$\kappa=2$", "ssg_0.2": r"$\kappa=5$", "ssg_0.1": r"$\kappa=10$", "gumbel": r"$\kappa=\infty$"}; TXT = {"ssg_0.5": "#3E78A8", "ssg_0.2": "#1F6299", "ssg_0.1": "#0A3F73", "gumbel": "#96370F"}
-for m, k in (("ssg_0.5", 2), ("ssg_0.2", 5), ("ssg_0.1", 10)): c.axhline(k, color=COL[m], linewidth=0.6, linestyle=(0, (1, 1.6)), zorder=1)
-X = R["extraction"]
-for fam, ls, mk, dx in (("qwen", "-", "o", 1.10), ("olmo", (0, (4, 1.6)), "^", 1.30)):
-    ck = np.array(X[fam]["checkpoints"], float); on = ck >= 256
-    for m in COL:
-        y = np.array(X[fam]["error_ratio_curve"][m]); c.plot(ck[on], y[on], color=COL[m], linewidth=1.1, linestyle=ls, zorder=3)
-        v = X[fam]["error_ratio_at_max"][m]; c.errorbar([ck[-1] * dx], [v["value"]], yerr=[[v["value"] - v["ci95"][0]], [v["ci95"][1] - v["value"]]], fmt=mk, color=COL[m], markersize=2.8, elinewidth=0.6, capsize=1.0, zorder=4, clip_on=False)
-c.set_xscale("log", base=2); c.set_yscale("log"); c.set_xlim(256, 65536 * 1.5); c.set_ylim(1, 4500)
-c.set_xticks([256, 1024, 4096, 16384, 65536]); c.set_xticklabels(["256", "1k", "4k", "16k", "65k"]); c.set_yticks([1, 10, 100, 1000]); c.set_yticklabels(["1", "10", "100", "1000"]); c.minorticks_off()
-c.set_xlabel("Draws seen by the observer"); c.set_ylabel(r"Observer's advantage ($\times$)")
-for m, y in (("ssg_0.5", 2.05), ("ssg_0.2", 5.1), ("ssg_0.1", 11.5), ("gumbel", 1000)): c.text(65536 * 1.62, y, LAB[m], fontsize=7.8, color=TXT[m], va="center", ha="left", clip_on=False)
-c.text(300, 2700, "full sharing", fontsize=7.8, color=TXT["gumbel"], va="center"); c.text(300, 1250, "solid: Qwen, dashed: OLMo-2", fontsize=7.4, color="#4a4a4a", va="center")
-for x_, l in zip(ax, "abc"): panel_letter(x_, l, dx=-0.17, dy=0.985)
-fig.savefig(OUTPDF)
+b = ax[1]; k_ = np.geomspace(1.0, 12.8, 300); law = 1 - 1 / k_**2; b.fill_between(k_, np.clip(law - 0.04, 0, None), np.minimum(law + 0.04, 1.06), color="#DDE2E8", linewidth=0, zorder=0); b.plot(k_, law, color=INK, linewidth=0.9, zorder=1); b.axhline(1, color=HAIR, linewidth=0.6, zorder=0)
+off = {"A10|d1": 0.955, "A10|d2": 0.985, "A07|d1": 1.015, "A07|d2": 1.045}
+for v in I["H12"]["alphas"].values():
+    for c, w in v["per_condition"].items(): arm, d = c.split("|"); b.errorbar(v["price"] * off[c], w[0], yerr=[[w[0] - w[1]], [w[2] - w[0]]], fmt=MK[d], color=C[d], markersize=MS[d] - 0.4, markerfacecolor=C[d] if arm == "A10" else "#FFFFFF", markeredgewidth=0.8, elinewidth=0.6, zorder=3)
+for r, w in I["arms"]["OL"]["od"]["kept"].items(): b.errorbar(px(r) * 1.085, w[0], yerr=[[w[0] - w[1]], [w[2] - w[0]]], fmt="^", color=C["od"], markersize=3.7, elinewidth=0.6, zorder=3)
+for r, w in I["arms"]["ID"]["target"]["kept"].items(): b.errorbar(px(r), w[0], yerr=[[w[0] - w[1]], [w[2] - w[0]]], fmt="D", color=MUTE, markersize=3.3, markerfacecolor="#FFFFFF", markeredgewidth=0.9, elinewidth=0.6, zorder=3)
+b.set_xscale("log"); b.set_xlim(1.0, 12.8); b.set_ylim(0, 1.06); b.set_xticks([1, 2, 5, 10]); b.set_xticklabels(["1", "2", "5", "10"]); b.minorticks_off(); b.set_yticks([0, 0.25, 0.5, 0.75, 1]); b.set_yticklabels(["0", "25", "50", "75", "100"]); b.set_xlabel(r"Price $\kappa$"); b.set_ylabel("Share of full gain kept (%)")
+b.text(1.07, 0.90, r"$1-1/\kappa^{2}$", fontsize=8.4, ha="left", va="center"); b.plot([1.72, 1.90], [0.845, 0.755], color=INK, linewidth=0.6); b.text(5.4, 0.36, "ideal drafter\n(target itself)", fontsize=7.2, color=MUTE, ha="center", va="top", linespacing=1.0)
+# ---- (c), (d) median error of an observer against the number of draws
+R = {"private": "1", "ssg_0.2": "5", "gumbel": "inf"}; LS = {"private": "-", "ssg_0.2": "-", "gumbel": "-"}
+for x_, fam, name in ((ax[2], "qwen", "Qwen2.5-7B"), (ax[3], "olmo", "OLMo-2-7B")):
+    F = Q["extraction"][fam]; n = np.array(F["checkpoints"], float); on = n >= 64
+    x_.plot([64, 65536], [0.1, 0.1], color=MUTE, linewidth=0.7, linestyle=(0, (1, 1.6)), zorder=1)
+    for r, p in R.items(): y, lo, hi = (np.array(F["curves"][r][q])[on] for q in ("median", "lo", "hi")); x_.fill_between(n[on], lo, hi, color=PRICE[p], alpha=0.28, linewidth=0, zorder=2); x_.plot(n[on], y, color=PRICE[p], linewidth=1.4, zorder=3)
+    x_.set_xscale("log"); x_.set_yscale("log"); x_.set_xlim(64, 65536); x_.set_ylim(0.0004, 3.2); x_.set_xticks([100, 1000, 10000]); x_.set_xticklabels(["100", "1k", "10k"]); x_.set_yticks([0.001, 0.01, 0.1, 1]); x_.set_yticklabels(["0.001", "0.01", "0.1", "1"]); x_.minorticks_off(); x_.set_xlabel("Draws seen by the observer"); x_.set_title(name, fontsize=8.4, pad=2.5, loc="center")
+    ends = {p: np.array(F["curves"][r]["median"])[-1] for r, p in R.items()}
+    for p, lab in (("1", r"$\kappa=1$"), ("5", r"$\kappa=5$"), ("inf", r"$\kappa=\infty$")): x_.text(65536 * 1.18, ends[p], lab, fontsize=7.8, color=PTEXT[p], ha="left", va="center", clip_on=False)
+ax[2].set_ylabel("Median error (nats)"); ax[3].set_yticklabels([])
+ax[2].text(2600, 0.62, r"$\propto 1/\sqrt{n}$", fontsize=7.8, color=INK, ha="left", va="center"); ax[2].text(900, 0.022, r"$\propto 1/n$", fontsize=7.8, color=PTEXT["inf"], ha="left", va="center")
+for (l, s) in zip((0.001, 0.265, 0.508, 0.762), "abcd"): letter(fig, l, 0.995, f"({s})")
+fig.savefig(OUTPDF); print("saved")
+if os.environ.get("CHECK_FIGURE") and "check_figure" in globals(): check_figure(fig, OUTPDF, final_width_in=W, min_pt=7, pictures=False)

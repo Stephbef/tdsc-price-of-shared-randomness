@@ -1,0 +1,4 @@
+A  standard test above SSG at the same acceptance: 99.8% in the worst direction, 82.8% with the price averaged over the principal directions (median ratio 1.39), 84.8% with the ratio of traces
+B  mirrored rule at alpha = 1/2: law [0.4997, 0.2499, 0.1503, 0.1001] against [0.5, 0.25, 0.15, 0.1] (largest deviation 1.4 standard errors); collision 0.4348, where SSG has price 1.16; two tokens: 0.7052, (2/pi) arctan 0.7048, softmax 0.8000
+C  tokens per pass, uniform law over 20,000 tokens, chain of 32, ideal drafter, by price: {'1': 1.0, '2': 2.69, '5': 6.99}
+D  two equally likely tokens, price of the other rule at the acceptance of SSG: {'2': (0.818, 1.68), '5': (0.93, 3.85)}

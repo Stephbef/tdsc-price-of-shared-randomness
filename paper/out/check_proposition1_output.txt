@@ -1,0 +1,4 @@
+drafter: no draft             tokens per round 1.00 | texts against the law of the target: chi-square 95.4 for 80 degrees of freedom, z = +1.21 | text and public part against the first drafter: z = +nan
+drafter: most probable chain  tokens per round 3.36 | texts against the law of the target: chi-square 62.5 for 80 degrees of freedom, z = -1.39 | text and public part against the first drafter: z = -0.49
+drafter: every next token     tokens per round 2.00 | texts against the law of the target: chi-square 82.4 for 80 degrees of freedom, z = +0.19 | text and public part against the first drafter: z = +0.86
+drafter: mixed                tokens per round 3.20 | texts against the law of the target: chi-square 75.3 for 80 degrees of freedom, z = -0.37 | text and public part against the first drafter: z = +1.15

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every number of the article, as a flat table key -> printed string, with its source.
+"""Every number of the manuscript (v2.5), as a flat table key -> printed string, with its source.
 Sources (all recomputed from raw results by kept scripts):
   I   out/e13_independent.json   e13_independent.py on the raw E13 files (independent code)
   S   summary_e13.json           the frozen E13 analysis (identical on the server and off-line)
@@ -7,11 +7,14 @@ Sources (all recomputed from raw results by kept scripts):
   E1  out/check_v2_sharper_output.txt   check_v2_sharper.py on results_tdsc_n1_confirm.tar.gz
   V15 numbers.json               analysis/recompute.py of the repository (E8, corrected analysis)
   R   out/v23_reanalysis.json    v23_reanalysis.py on the raw E13 files (secondary quantities, none registered)
-  F   out/frontier_example.json  frontier_example.py (numerical example of Theorem 2, no model involved)
-usage: paper_numbers.py <e13_independent.json> <summary_e13.json> <e9_independent.json> <check_v2_sharper_output.txt> <v1.5 numbers.json> <v23_reanalysis.json> <frontier_example.json> <out dir>"""
+  F   out/price_example.json     price_example.py (numerical example of Theorem 2, no model involved)
+  Q   out/v24_extra.json         v24_extra.py on the raw E13 files (further secondary quantities, none registered)
+  W   out/v25_extra.json         v25_extra.py on the raw tree files of E9 and E13 (tree sizes, target passes saved, positions; secondary, none registered)
+  C   out/check_statements.json  check_statements.py (numerical checks of remarks, no model involved)
+usage: paper_numbers.py <e13_independent.json> <summary_e13.json> <e9_independent.json> <check_v2_sharper_output.txt> <v1.5 numbers.json> <v23_reanalysis.json> <price_example.json> <v24_extra.json> <v25_extra.json> <check_statements.json> <out dir>"""
 import json, re, sys
-pI, pS, pE9, pE1, pV, pR, pF, out = sys.argv[1:9]
-I, S, E9, V15, R, Fr = (json.load(open(p)) for p in (pI, pS, pE9, pV, pR, pF)); E1 = open(pE1).read()
+pI, pS, pE9, pE1, pV, pR, pF, pQ, pW, pC, out = sys.argv[1:12]
+I, S, E9, V15, R, Fr, Q, Wx, Cx = (json.load(open(p)) for p in (pI, pS, pE9, pV, pR, pF, pQ, pW, pC)); E1 = open(pE1).read()
 VAL = {}; SRC = {}
 def put(k, v, src): assert k not in VAL, k; VAL[k] = v; SRC[k] = src
 pc = lambda x, n=1: f"{100 * x:.{n}f}"
@@ -51,6 +54,7 @@ for a, v in I["H12"]["alphas"].items():
 for a, v in I["H12"]["alphas"].items():
     for c, w in v["per_condition"].items(): put(f"h12c.{a}.{c}", f2(w[0]), "I")
 put("h12.maxerr", f3(max(v["abs_error"] for v in I["H12"]["alphas"].values())), "I"); put("h12.maxerr.new", f3(max(v["abs_error"] for v in I["H12"]["alphas"].values() if v["new"])), "I"); put("H12.holds", "holds" if I["H12"]["holds"] else "fails", "I")
+put("h12.p10.more", pc(I["H12"]["alphas"]["0.1"]["mean"] - I["H12"]["alphas"]["0.2"]["mean"], 0), "I")                       # share of the gain that price 10 adds to price 5, in points
 put("h12.0.35.pct", pc(I["H12"]["alphas"]["0.35"]["mean"], 0), "I"); put("h12.p5.pct", pc(I["H12"]["alphas"]["0.2"]["mean"], 0), "I"); put("h12.p2.pct", pc(I["H12"]["alphas"]["0.5"]["mean"], 0), "I")
 for a, v in I["H14"]["pooled"].items(): put(f"h14.{a}", f3(v["ratio"]), "I"); put(f"h14ci.{a}", ci(*v["packaged_ci95"], f3), "S")
 put("h14.maxdev", pc(max(abs(v["ratio"] - 1) for v in I["H14"]["pooled"].values())), "I"); put("H14.holds", "holds" if I["H14"]["holds"] else "fails", "I")
@@ -127,7 +131,7 @@ for T_, tag in (("1.0", "10"), ("0.7", "07")):
 def both(N, r, temp):
     if temp == "1.0": return [e9gain("1.0", d, N, r)[0] for d in ("d1", "d2")] + [I["arms"][a][d]["sizes"][str(N)]["gain"][r][0] for a, d in trio]
     return [e9gain("0.7", d, N, r)[0] for d in ("d1", "d2")] + [I["arms"]["A07"][d]["sizes"][str(N)]["gain"][r][0] for d in ("d1", "d2")]
-for name, N, r, temp in (("both.p5", 32, "ssg0.2", "1.0"), ("both07.p5", 32, "ssg0.2", "0.7"), ("both.p5.N1", 1, "ssg0.2", "1.0"), ("both.p5.N64", 64, "ssg0.2", "1.0"), ("both.p2", 32, "ssg0.5", "1.0")):
+for name, N, r, temp in (("both.p5", 32, "ssg0.2", "1.0"), ("both07.p5", 32, "ssg0.2", "0.7"), ("both.p5.N1", 1, "ssg0.2", "1.0"), ("both.p5.N8", 8, "ssg0.2", "1.0"), ("both.p5.N64", 64, "ssg0.2", "1.0"), ("both.p2", 32, "ssg0.5", "1.0")):
     g = both(N, r, temp); put(f"{name}.lo", pc(min(g), 0), "I"); put(f"{name}.hi", pc(max(g), 0), "I")
 # ---- secondary quantities (v23_reanalysis.py)
 f0 = lambda x: f"{x:.0f}"; f1 = lambda x: f"{x:.1f}"; big = lambda x: thousands(x) if x >= 100 else f1(x)
@@ -156,21 +160,51 @@ for arm, o in I["one"].items():
         if k != "n_texts" and (k == "max_p" or "|" in k) and not k.startswith(("kl", "entropy", "self")): put(f"onep.{arm}.{k}", pc(v[0]), "I")
 dd = [I["one"][a][f"{d}|standard"][0] - I["one"][a][f"{d}|none|k1"][0] for a, d in trio]; bb = [I["one"][a][f"{d}|ssg0.2|k1"][0] - I["one"][a][f"{d}|none|k1"][0] for a, d in trio]
 put("distrust.lo", pc(min(dd), 0), "I"); put("distrust.hi", pc(max(dd), 0), "I"); put("back.lo", pc(min(bb), 0), "I"); put("back.hi", pc(max(bb), 0), "I")
-for a, d in trio: put(f"p5std.{a}.{d}", f"{100 * abs(I['one'][a][f'{d}|ssg0.2|k1'][0] - I['one'][a][f'{d}|standard'][0]):.1f}", "I")            # one token: distance of price 5 from the standard test, in points
+for a, d in trio + [("A07", "d1"), ("A07", "d2")]: put(f"p5std.{a}.{d}", f"{100 * abs(I['one'][a][f'{d}|ssg0.2|k1'][0] - I['one'][a][f'{d}|standard'][0]):.1f}", "I")            # one token: distance of price 5 from the standard test, in points
 for a, v in I["H12"]["alphas"].items(): w = [x[0] for x in v["per_condition"].values()]; put(f"h12.{a}.range", f"{min(w):.2f}--{max(w):.2f}", "I")
 dif = [100 * (I["arms"][arm][d]["sizes"]["32"]["gain"]["ssg0.2"][0] - e9gain(t, d, 32, "ssg0.2")[0]) for arm, t in (("A10", "1.0"), ("A07", "0.7")) for d in ("d1", "d2")]; put("rundiff.lo", f"{min(dif):.1f}", "I"); put("rundiff.hi", f"{max(dif):.1f}", "I")
 for a, d in trio: c = S["arms"][a]["calibration"][d]["ssg0.2"]; put(f"calr.{a}.{d}", f2(c["w"] / c["u"]), "S")                               # weight of the public part relative to that of the drafter's log-probabilities (ideal drafter: 1)
 for fam in ("qwen", "olmo"): F = XR[fam]["rounds"]; put(f"xr.{fam}.saving.ts_0.5", f1(F["private"]["value"] / F["ts_0.5"]["value"]), "R")
 for fam, key in (("qwen", "target"), ("olmo", "olmo")): put(f"e8.{fam}.seededci.0.05", ci(*V15["E8"][key]["rounds_ci95_censored"]["seeded"]["0.05"], thousands), "V15")
+# ---- further secondary quantities (v24_extra.py)
+XQ = Q["extraction"]
+for fam, F in XQ.items():
+    for e, sv in F["saving_by_accuracy"].items():
+        for m, v in sv.items(): put(f"sav.{fam}.{e}.{m}", f1(v), "Q")
+    for k, name in (("ssg_0.2", "p5"), ("gumbel", "full")): put(f"xe.{fam}.nine.{name}", big(F["nine_gaps"][k]), "Q")
+    put(f"xe.{fam}.fallback", pc(F["fallback_full"], 0), "Q")
+    for m, v in F["saving_by_accuracy"]["0.1"].items(): assert abs(v - X[fam]["ratio"][m]["0.1"]["value"]) < 1e-6 * v, (fam, m)          # the same registered saving at 0.1, by a second code path
+bu = [(x, c) for c, D in Q["budget"].items() for x in D.values()]; put("bu.ncells", str(len(bu)), "Q"); put("bu.max", f2(max(x for x, c in bu if c.startswith("ID"))), "Q"); put("bu.max.real", f2(max(x for x, c in bu if not c.startswith("ID"))), "Q")
+assert max(bu)[1].startswith("ID")
+PO = Q["positions"]; after = [100 * x for c in ("A10|d1", "A10|d2") for x in PO[c][1:]]; put("pos.after.lo", f0(min(after)), "Q"); put("pos.after.hi", f0(max(after)), "Q")
+assert all(PO[c][0] < min(PO[c][1:]) for c in ("A10|d1", "A10|d2")) and all(f0(100 * PO[f"A10|{d}"][0]) == VAL[f"pos.A10.{d}.first"] for d in ("d1", "d2"))
+PR = Q["prompts"]; df = [100 * (v["gain_other"] - v["gain_passage"]) for v in PR.values()]; put("pr.diff.lo", f0(min(df)), "Q"); put("pr.diff.hi", f0(max(df)), "Q"); assert min(df) > 0 and all(0.24 < v["n_passage"] / v["n"] < 0.27 for v in PR.values())   # "the quarter of the prompts"
+put("exp.pass.lo", f1(Q["exponents"]["lo"]), "Q"); put("exp.pass.hi", f1(Q["exponents"]["hi"]), "Q"); put("fp.abs", f2(Q["precision"]["absolute_mean"]), "Q"); put("id.exact", f0(Q["ideal"]["exact_tokens_per_pass_N32"]), "Q")
 # ---- throughput model: best tree sizes and the gain from 100 ms on
 best = {(d, dl): (v["none"]["best_N"], v["ssg0.2"]["best_N"], v["ssg0.2"]["gain_over_none"][0]) for d in ("d1", "d2") for dl, v in T["drafters"][d]["delays"].items()}
 assert all((a, b) == ((1, 1) if float(dl) <= 50 else (8, 8)) for (d, dl), (a, b, _) in best.items()), best                               # "one node up to 50 ms, eight nodes from 100 to 300 ms"
 for d in ("d1", "d2"): assert len({pc(g) for (dd_, dl), (_, _, g) in best.items() if dd_ == d and float(dl) >= 100}) == 1                # the same printed gain at 100, 200 and 300 ms
-# ---- numerical example of Theorem 2 (Fig. 1D)
+# ---- numerical example of Theorem 2 (Fig. 2)
 import numpy as np
 ss, st, gF, MF = np.array(Fr["ssg"]), np.array(Fr["standard"]), Fr["gini"], Fr["ceiling"]
 lowb = lambda A: np.maximum(1.0, np.maximum(gF / (1 - A ** 2), np.where(A > MF + 1e-9, gF / (gF - (A - MF) ** 2), 1.0))); at = np.exp(np.interp(st[0], ss[0], np.log(ss[1])))
-put("fr.n", thousands(st.shape[1]), "F"); put("fr.share", pc(float((st[1] > at).mean())), "F"); put("fr.median", f1(float(np.median(st[1] / at))), "F"); put("fr.maxratio", f2(float((ss[1] / lowb(ss[0])).max())), "F")
+put("fr.n", thousands(st.shape[1]), "F"); put("fr.share", pc(float((st[1] > at).mean())), "F"); put("fr.median", f1(float(np.median(st[1] / at))), "F"); put("fr.maxratio", f1(float((ss[1] / lowb(ss[0])).max())), "F")
+for k in ("2", "5"): put(f"fr.cop.{k}", f1(Fr["copula"][k]["price"]), "F")                                                                 # price of the copula rule at the collision probability that SSG has at price k
+
+# ---- larger trees with nothing shared, target passes saved, positions (v25_extra.py), remarks (check_statements.py)
+TS = Wx["tree_size"]; hot, cold = ([v for k, v in TS.items() if k.split("|")[1] == T_] for T_ in ("1.0", "0.7")); assert len(hot) == 5 and len(cold) == 4
+def rng_(name, xs): put(f"{name}.lo", pc(min(xs), 0), "W"); put(f"{name}.hi", pc(max(xs), 0), "W")
+rng_("ts.none64.10", [v["none64"] for v in hot]); rng_("ts.none64.07", [v["none64"] for v in cold]); rng_("ts.full32.07", [v["full_32"] for v in cold]); rng_("ts.p5at64.07", [v["p5_at_64"] for v in cold]); rng_("pass.p5", [v["passes_saved_p5_32"] for v in hot])
+assert all(abs(TS[f"2|{t}|{d}"]["p5_32"] - I["arms"][a][d]["sizes"]["32"]["gain"]["ssg0.2"][0]) < 1e-12 for t, a, d in (("1.0", "A10", "d1"), ("1.0", "A10", "d2"), ("1.0", "OL", "od"), ("0.7", "A07", "d1"), ("0.7", "A07", "d2"), ("top-p", "TP", "d1"), ("top-p", "TP", "d2")))   # the same gains by a second code path
+assert all(abs(TS[f"1|{t}|{d}"]["p5_32"] - e9gain(t, d, 32, "ssg0.2")[0]) < 1e-12 for t in ("1.0", "0.7") for d in ("d1", "d2"))
+assert [pc(f(v["p5_at_64"] for v in hot), 0) for f in (min, max)] == [VAL["both.p5.N64.lo"], VAL["both.p5.N64.hi"]]
+assert all(v["none64_minus_full"][1] > 0 for v in cold)                                                                              # "at 0.7, 64 nodes with nothing shared save more passes than full sharing at 32 nodes": every interval above 0
+assert all(v["none64_minus_p5"][1] <= 0 for v in hot) and sum(v["none64_minus_p5"][2] < 0 for v in hot) == 4                          # at 1.0 price 5 at 32 nodes is ahead in four conditions of five and tied in one
+PO = Wx["positions"]; assert all(abs(PO[d][i] - Q["positions"][f"A10|{d}"][i]) < 1e-12 for d in ("d1", "d2") for i in range(6)); put("pos.OL.od.first16", f0(100 * PO["od"][0]), "W"); put("pos.OL.after.lo", f0(100 * min(PO["od"][1:])), "W"); put("pos.OL.after.hi", f0(100 * max(PO["od"][1:])), "W")
+assert min(PO["od"][1:]) < PO["od"][0] < max(PO["od"][1:])                                                                           # "OLMo-2 shows no such effect"
+put("fr.share.mean", pc(Cx["A"]["mean"], 0), "C"); assert Cx["B"]["largest_z"] < 3 and Cx["B"]["softmax"] - Cx["B"]["two_tokens"] > 0.05 and Cx["C"]["2"] > 2 * Cx["C"]["1"] and Cx["C"]["5"] > 5 * Cx["C"]["1"] and Cx["D"]["2"]["price_other_rule"] < 2 and Cx["D"]["5"]["price_other_rule"] < 5
+gthr = [v["ssg0.2"]["gain_over_none"][0] for d in ("d1", "d2") for v in T["drafters"][d]["delays"].values()]; put("thr.p5.lo", pc(min(gthr), 0), "S"); put("thr.p5.hi", pc(max(gthr), 0), "S")
+for fam in ("qwen", "olmo"): lo, hi = X[fam]["ratio"]["ssg_0.1"]["0.3"]["ci95"]; assert hi < 10                                     # at an error of 0.3 the saving at price 10 is below the price on both families
 
 # ---- sentences that summarize several numbers: checked here, so that the text cannot drift from the data
 verd = {h: VAL[f"{h}.holds"] for h in ("H11", "H11r", "H12", "H13", "H14", "H15", "H16", "H17", "FP")}
@@ -193,6 +227,12 @@ for a, d in trio:
     c8, c16 = (S["arms"][a]["standard_reference"][d]["chains"][c]["rules"] for c in ("8", "16")); assert c8["ssg0.2"]["minus_standard"][1] > 0 and c16["none"]["minus_standard"][1] > 0   # price 5 above the standard chain at 8 tokens; nothing shared above it at 16
 assert [S["arms"][a]["standard_reference"][d]["chains"]["8"]["rules"]["none"]["minus_standard"][0] < 0 for a, d in trio] == [False, True, True]                                             # "below it for two of the three drafters" at 8 tokens
 assert [I["one"][a][f"{d}|ssg0.2|k1"][0] > I["one"][a][f"{d}|standard"][0] for a, d in trio] == [True, False, False] and all(abs(I["one"][a][f"{d}|ssg0.2|k1"][0] - I["one"][a][f"{d}|standard"][0]) < 0.015 for a, d in trio)   # one token: above for the 0.5B drafter, about one point below for the two others
+assert all(v["tokens_per_s"] < T["autoregressive_tokens_per_s"] for d in ("d1", "d2") for dl in T["drafters"][d]["delays"].values() for v in dl.values() if isinstance(v, dict) and "tokens_per_s" in v)   # "the target alone outruns every drafter-based configuration"
+for gg in ([[I["arms"][a][d]["sizes"][N]["gain"]["ssg0.2"][0] for N in ("1", "8", "16", "32", "64")] for a, d in trio] + [[e9gain("1.0", d, N, "ssg0.2")[0] for N in ("1", "8", "16", "32", "64")] for d in ("d1", "d2")]): assert gg == sorted(gg)   # "the gain grows with the tree"
+for a, d in trio: assert float(VAL[f"terc.{a}.{d}.low"]) < float(VAL[f"terc.{a}.{d}.mid"]) < float(VAL[f"terc.{a}.{d}.high"])                    # "the gain rises" from the most certain to the least certain third
+for a, d in trio: assert all(I["one"][a][k][0] < I["one"][a]["max_p"][0] for k in (f"{d}|standard", f"{d}|none|k1", f"{d}|ssg0.2|k1", f"{d}|full|k1"))   # one token: every drafter stays below the mean ceiling under every protocol of the table
+assert all(I["one"]["A07"][f"{d}|ssg0.2|k1"][0] < I["one"]["A07"][f"{d}|standard"][0] for d in ("d1", "d2"))                                  # "at temperature 0.7 it ends ... below"
+assert min(dif) > 0                                                                                                                      # "higher in the second run" in the four Qwen conditions
 json.dump({"values": VAL, "sources": SRC}, open(f"{out}/values.json", "w"), indent=0, sort_keys=True)
 with open(f"{out}/numbers.tex", "w") as f:
     f.write("% generated by analysis/paper_numbers.py -- do not edit\n")

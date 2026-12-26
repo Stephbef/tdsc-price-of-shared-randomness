@@ -1,0 +1,11 @@
+ln 2 = 0.6931, 2 ln 2 = 1.3863; four million draws per line; standard errors in brackets
+largest probabilities [0.5  0.25 0.15 0.1 ] price  20: kappa (1-A)/g = 0.6942 [0.0012] | kappa (1-E|P_S|^2)/g = 0.9993 | price over floor = 1.3726
+largest probabilities [0.5  0.25 0.15 0.1 ] price 100: kappa (1-A)/g = 0.6893 [0.0027] | kappa (1-E|P_S|^2)/g = 0.9949 | price over floor = 1.3756
+largest probabilities [0.9  0.05 0.03 0.02] price  20: kappa (1-A)/g = 0.6920 [0.0023] | kappa (1-E|P_S|^2)/g = 0.9982 | price over floor = 1.3795
+largest probabilities [0.9  0.05 0.03 0.02] price 100: kappa (1-A)/g = 0.6913 [0.0051] | kappa (1-E|P_S|^2)/g = 0.9979 | price over floor = 1.3817
+largest probabilities [0.25 0.25 0.25 0.25] price  20: kappa (1-A)/g = 0.6938 [0.0011] | kappa (1-E|P_S|^2)/g = 0.9981 | price over floor = 1.3696
+largest probabilities [0.25 0.25 0.25 0.25] price 100: kappa (1-A)/g = 0.6950 [0.0025] | kappa (1-E|P_S|^2)/g = 1.0011 | price over floor = 1.3863
+largest probabilities [0.6 0.4] price  20: kappa (1-A)/g = 0.6934 [0.0014] | kappa (1-E|P_S|^2)/g = 1.0004 | price over floor = 1.3753
+largest probabilities [0.6 0.4] price 100: kappa (1-A)/g = 0.6914 [0.0031] | kappa (1-E|P_S|^2)/g = 0.9980 | price over floor = 1.3805
+largest probabilities [0.4  0.06 0.06 0.06] price  20: kappa (1-A)/g = 0.6970 [0.0011] | kappa (1-E|P_S|^2)/g = 1.0016 | price over floor = 1.3745
+largest probabilities [0.4  0.06 0.06 0.06] price 100: kappa (1-A)/g = 0.6966 [0.0024] | kappa (1-E|P_S|^2)/g = 1.0040 | price over floor = 1.3893

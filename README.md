@@ -1,9 +1,9 @@
-# Speculative Decoding with Untrusted Drafters: The Exact Price of Sharing Sampling Randomness
+# LLM Speculative Decoding with Untrusted Drafters: The Exact Price of Sharing Sampling Randomness
 
 Code, registrations and raw results for the article
 
 > Befoum Stephane Richard, Qi Xia, Jintao Luo, Jianbin Gao, Hu Xia, Kombou Victor, Tsabeng Nguimgo Inesse Gavilla.
-> *Speculative Decoding with Untrusted Drafters: The Exact Price of Sharing Sampling Randomness.* Manuscript, 2026.
+> *LLM Speculative Decoding with Untrusted Drafters: The Exact Price of Sharing Sampling Randomness.* Manuscript, 2026.
 
 School of Computer Science and Engineering (School of Cyber Security),
 University of Electronic Science and Technology of China (UESTC), Chengdu, China.
@@ -14,20 +14,22 @@ A provider runs a large target model; a drafter that it does not control propose
 noise with the drafter raises acceptance, but it also reveals the target's distribution. The article measures this leak by
 the *price* of a token, the number of ordinary samples that it is worth to the drafter.
 
-- In every protocol that keeps the target's distribution, accepting drafts above the target's largest token probability
-  reveals more than the text (Theorem 2).
+- In every protocol that keeps the target's distribution, accepting a drafted token more often than the target's largest
+  token probability reveals more than the text (Theorem 2).
 - Stable-Split Gumbel (SSG) publishes one part of the Gumbel noise and keeps the other. It is exact for every drafter, its
-  price is exactly 1/α for every pair of models, and no exact protocol that makes the next token as predictable has a
-  smaller price (Theorem 4, Corollary 2).
-- On Qwen2.5-7B and OLMo-2-7B at temperature 1.0, price 5 writes 11% to 20% more tokens per target pass than robust
-  verification without sharing, and keeps 95% of the gain of full sharing. After 65,536 simulated draws the shared part
-  divides an observer's squared error by 5.1 and 6.2 at price 5, and by 566 and 1,975 under full sharing.
+  price is exactly 1/α for every pair of models, and no exact protocol with the same collision probability has a smaller
+  price (Theorem 4, Corollary 2).
+- On Qwen2.5-7B and OLMo-2-7B at temperature 1.0, with draft trees of 32 nodes, price 5 writes 11% to 20% more tokens per
+  target pass than robust verification without sharing, about 95% of what our drafters gain from the whole noise. A larger
+  tree with nothing shared is the alternative: 64 nodes instead of 32 gain 11% to 13%, and the two add up. In
+  simulated extraction, sharing all the noise reduces the draws that an observer needs by factors of 13.6 and 14.6, which
+  grow with the accuracy sought, against 4.3 and 5.4 at price 5.
 
 ## What is in this repository
 
 | Folder or file | Content |
 |---|---|
-| [`paper/`](paper/README.md) | One command from the raw archives to every measured number and both figures of the article |
+| [`paper/`](paper/README.md) | One command from the raw archives to every measured number and the three figures of the article |
 | [`REGISTERED_RESULTS.md`](REGISTERED_RESULTS.md) | Every registered hypothesis and quantity with its outcome, whether or not the article prints it, and the deviations from the registered procedures |
 | [`theory/`](theory/README.md) | Numerical checks of the theorems (NumPy only) |
 | `experiments/` | For each experiment: the registration file, the frozen runner that was executed, its SHA-256 and its source |
@@ -39,8 +41,8 @@ the *price* of a token, the number of ordinary samples that it is worth to the d
 ## Rebuild the article's numbers and figures
 
 ```bash
-pip install numpy torch matplotlib      # CPU versions are enough
-bash paper/run_all.sh                   # about three minutes on two cores; no GPU, model or network
+pip install numpy scipy torch matplotlib      # CPU versions are enough
+bash paper/run_all.sh                   # about ten minutes on two cores; no GPU, model or network
 ```
 
 ## Experiments
@@ -54,16 +56,20 @@ bash paper/run_all.sh                   # about three minutes on two cores; no G
 | `01_E0-E4_pilot_and_confirmatory_v1.3` | E0 to E5: sanity checks, acceptance, integrity, extraction, watermarks | H1 to H4 | the laws of E1 (Section VI-E) |
 
 Hypotheses, thresholds, seeds and analysis code were fixed in the `PREREGISTRATION*.md` file of each experiment and hashed
-before the run. The registration is internal: no third party time-stamped it. Of the nineteen registered criteria, sixteen
-are met; H4, H15 and the precision control are not. All outcomes, and every departure from a registered procedure, are in
+before the run. The registration is internal: no third party time-stamped it, and the two runs E9 and E13 took place on the
+same day. The OLMo-2 arm of E13 was launched last, when the other results could already be read. Of the nineteen registered criteria, sixteen
+are met; H4, H15 and the precision control are not. H10 failed under the hashed analysis code and is met with the estimator
+that its registration specifies (`ERRATA.md`). All outcomes, and every departure from a registered procedure, are in
 [`REGISTERED_RESULTS.md`](REGISTERED_RESULTS.md).
 
 ## Scope
 
 - Speed is measured in tokens per target pass. Throughput is modeled from measured times; there is no end-to-end system.
+- The two runs use two populations of prompts: E9 draws on four categories without a passage, E13 on all categories,
+  restricted to prompts whose human answer has at least 600 characters. OLMo-2 uses prompts of E9.
 - Extraction is simulated on the real next-token laws, and the observer is told which tokens are the most likely ones.
-- The guarantees of SSG hold when the provider draws the public part. If the observer chooses it, only the weaker bound of
-  Proposition 1 remains.
+- The guarantees of SSG hold when the provider draws the public part once the prompt is fixed, one part per position of the
+  text. If the observer chooses it, only the weaker bound of Proposition 2 remains.
 - E8 studies our own reimplementation of the sampler. No vLLM code was run and no server was queried.
 
 ## Frozen runners and checksums
@@ -96,8 +102,10 @@ Prompts: `source/data/n1_data.json`, a fixed split of databricks-dolly-15k; its 
 
 ## Responsible disclosure
 
-The mechanism studied in E8 concerns software in wide use. It was reported to the vLLM maintainers on 22 December 2026
-through their private security-advisory process, with the remedy described in the article. No production service was queried.
+The mechanism studied in E8 concerns software in wide use. It was described publicly on 1 December 2026 in
+[issue 71034](https://github.com/vllm-project/vllm/issues/71034) of the vLLM repository. We also reported it, with the remedy
+described in the article, to the vLLM maintainers on 22 December 2026 through their private security-advisory process. No
+production service was queried.
 
 ## License
 
@@ -108,7 +116,7 @@ weights are not included and remain under their own licenses.
 
 ```bibtex
 @misc{richard2026untrusted,
-  title  = {Speculative Decoding with Untrusted Drafters: The Exact Price of Sharing Sampling Randomness},
+  title  = {LLM Speculative Decoding with Untrusted Drafters: The Exact Price of Sharing Sampling Randomness},
   author = {Richard, Befoum Stephane and Xia, Qi and Luo, Jintao and Gao, Jianbin and Xia, Hu and Victor, Kombou and Gavilla, Tsabeng Nguimgo Inesse},
   year   = {2026},
   note   = {Manuscript}

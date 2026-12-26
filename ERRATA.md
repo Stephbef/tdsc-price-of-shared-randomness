@@ -2,7 +2,21 @@
 
 The article that this repository accompanies was rewritten in December 2026 and has a new title. Its Section VII uses the
 corrected numbers of E8 below. The remarks on the theory concern earlier drafts; for a party that chooses the public
-randomness, Proposition 1 of the current article gives a bound that those drafts did not have.
+randomness, Proposition 2 of the current article gives a bound that those drafts did not have.
+
+## 25 December 2026: Algorithm 1 of the drafts up to v2.3
+
+**What was wrong.** The algorithm printed in those drafts drew a new public part at every round. The proofs covered one
+token, and the guarantees for a whole response (exact text for every drafter, exact exchange rate) do not hold for that
+algorithm: the law of a token could depend on where the rounds end.
+
+**How it was corrected.** The article now prints a protocol with one seed per response, drawn once the prompt is fixed, and
+one public part per position of the text, used once. Proposition 1 proves that the whole text is then exact for every drafter,
+and Theorem 3 bounds the rounds of a whole response. `paper/analysis/check_proposition1.py` and
+`paper/analysis/check_theorem3_responses.py` check both numerically.
+
+**What is not affected.** The two runs of the article (E9 and E13) draw the noise once per position and per text, as the
+corrected algorithm does. No measured number changes.
 
 ## 23 December 2026: analysis of E8 (client-seeded sampler)
 
